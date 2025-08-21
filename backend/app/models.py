@@ -15,5 +15,5 @@ class Accounts(Base):
 class Creators(Base):
     __tablename__ = "creators"
     id = Column(Integer, primary_key=True, index=True)
-    name = Column(String(10), nullable=False)
+    name = Column(String(20), nullable=False)
     password = Column(String(255), nullable=False)

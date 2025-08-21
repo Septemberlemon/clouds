@@ -1,5 +1,5 @@
 // API基础URL，根据实际部署环境修改
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = 'http://43.134.124.245:8000';
 
 // 检查登录状态
 function checkLoginStatus() {
@@ -9,21 +9,21 @@ function checkLoginStatus() {
         window.location.href = 'login.html';
         return false;
     }
-    
+
     // 检查token是否过期（简单实现，假设token有效期为1小时）
     const loginTime = localStorage.getItem('login_time');
     if (loginTime) {
         const loginDate = new Date(loginTime);
         const currentDate = new Date();
         const hoursPassed = (currentDate - loginDate) / (1000 * 60 * 60);
-        
+
         if (hoursPassed > 1) {
             // token已过期，清除登录信息并跳转到登录页
             showTokenExpiredMessage();
             return false;
         }
     }
-    
+
     return true;
 }
 
@@ -49,15 +49,15 @@ function showTab(tab) {
 }
 
 // 用户管理：新建用户
-document.getElementById('create-user-form').onsubmit = async function(e) {
+document.getElementById('create-user-form').onsubmit = async function (e) {
     e.preventDefault();
-    
+
     // 检查登录状态
     if (!checkLoginStatus()) return;
-    
+
     const username = this.username.value.trim();
     const password = this.password.value.trim();
-    
+
     try {
         // 调用后端接口创建用户
         const response = await fetch(`${API_BASE_URL}/token/create-creator`, {
@@ -71,7 +71,7 @@ document.getElementById('create-user-form').onsubmit = async function(e) {
                 creator_password: password
             })
         });
-        
+
         if (response.ok) {
             document.getElementById('user-message').textContent = `已成功创建用户：${username}`;
             this.reset();
@@ -89,9 +89,9 @@ document.getElementById('create-user-form').onsubmit = async function(e) {
 async function filterBackups() {
     // 检查登录状态
     if (!checkLoginStatus()) return;
-    
+
     const keyword = document.getElementById('backup-filter').value.trim();
-    
+
     try {
         // 这里应调用后端接口获取备份包列表并筛选
         // 由于后端API可能尚未实现，这里使用模拟数据
@@ -100,11 +100,11 @@ async function filterBackups() {
         //     headers: getAuthHeader()
         // });
         // const data = await response.json();
-        
+
         // 模拟数据
         const dummy = ['backup-20230801.zip', 'backup-20230802.zip', 'test.zip'];
         const filtered = dummy.filter(name => name.includes(keyword));
-        
+
         const ul = document.getElementById('backup-list');
         ul.innerHTML = '';
         filtered.forEach(name => {
@@ -118,14 +118,14 @@ async function filterBackups() {
 }
 
 // 余料库管理：批量导入
-document.getElementById('import-material-form').onsubmit = async function(e) {
+document.getElementById('import-material-form').onsubmit = async function (e) {
     e.preventDefault();
-    
+
     // 检查登录状态
     if (!checkLoginStatus()) return;
-    
+
     const lines = this.batch.value.trim().split('\n').map(l => l.trim()).filter(Boolean);
-    
+
     try {
         // 这里应调用后端接口批量导入
         // 由于后端API可能尚未实现，这里使用模拟数据
@@ -141,7 +141,7 @@ document.getElementById('import-material-form').onsubmit = async function(e) {
         // if (response.ok) {
         //     // 处理成功响应
         // }
-        
+
         // 模拟成功导入
         const ul = document.getElementById('material-list');
         lines.forEach(item => {
@@ -159,7 +159,7 @@ document.getElementById('import-material-form').onsubmit = async function(e) {
 async function loadStats() {
     // 检查登录状态
     if (!checkLoginStatus()) return;
-    
+
     try {
         // 这里应调用后端接口获取统计数据
         // 由于后端API可能尚未实现，这里使用模拟数据
@@ -168,14 +168,14 @@ async function loadStats() {
         //     headers: getAuthHeader()
         // });
         // const data = await response.json();
-        
+
         // 模拟数据
         const dummy = [
             {date: '2024-08-01', count: 12},
             {date: '2024-08-02', count: 8},
             {date: '2024-08-03', count: 15},
         ];
-        
+
         const tbody = document.getElementById('stats-table');
         tbody.innerHTML = '';
         dummy.forEach(row => {
@@ -197,10 +197,10 @@ function logout() {
 }
 
 // 初始化
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // 检查登录状态
     if (!checkLoginStatus()) return;
-    
+
     // 显示用户名
     const username = localStorage.getItem('username');
     if (username) {
@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
             userInfoElement.textContent = `当前用户: ${username}`;
         }
     }
-    
+
     // 初始化页面
     showTab('user');
     filterBackups();
