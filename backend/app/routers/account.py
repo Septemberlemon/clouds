@@ -13,18 +13,26 @@ router = APIRouter(
 
 
 @router.post("/create")
-def create_new_account(account: schemas.AccountCreate, db: Session = Depends(get_db),
-                       current_creator: models.Creators = Depends(get_current_creator)):
-    db_account = models.Accounts(
-        country=account.country,
-        phone=account.phone,
-        password=account.password,
-        date=account.date,
-        creator_id=current_creator.id,
-    )
-    db.add(db_account)
-    db.commit()
-    db.refresh(db_account)
+async def create_new_account(file: UploadFile,
+                             db: Session = Depends(get_db),
+                             current_creator: models.Creators = Depends(get_current_creator)):
+    with open(f"/data/disk/{file.filename}", "wb") as f:
+        f.write(await file.read())
+        country, phone, password, date = get_info_from_filename(file.filename)
+        stmt = mysql_insert(models.Accounts).values(
+            country=country,
+            phone=phone,
+            password=password,
+            date=date,
+            creator_id=current_creator.id,
+        )
+        stmt = stmt.on_duplicate_key_update(
+            password=stmt.inserted.password,
+            date=stmt.inserted.date,
+            creator_id=stmt.inserted.creator_id,
+        )
+        db.execute(stmt)
+        db.commit()
 
 
 # @router.delete("/delete/{phone}")

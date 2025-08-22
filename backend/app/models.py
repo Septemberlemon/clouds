@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Date
+from sqlalchemy import Column, Integer, String, Date, Boolean
 from .database import Base
 
 
@@ -17,3 +17,12 @@ class Creators(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(20), nullable=False)
     password = Column(String(255), nullable=False)
+
+
+class RawData(Base):
+    __tablename__ = "raw_data"
+    id = Column(Integer, primary_key=True, index=True)
+    phone = Column(String(21), nullable=False, index=True)
+    email = Column(String(255), nullable=False)
+    is_used = Column(Boolean, nullable=False)
+    user_id = Column(Integer, nullable=True)

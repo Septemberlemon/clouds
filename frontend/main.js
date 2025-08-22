@@ -196,6 +196,12 @@ function logout() {
     window.location.href = 'login.html';
 }
 
+// 检查是否为root用户
+function isRootUser() {
+    const username = localStorage.getItem('username');
+    return username === 'root';
+}
+
 // 初始化
 document.addEventListener('DOMContentLoaded', function () {
     // 检查登录状态
@@ -207,6 +213,24 @@ document.addEventListener('DOMContentLoaded', function () {
         const userInfoElement = document.getElementById('user-info');
         if (userInfoElement) {
             userInfoElement.textContent = `当前用户: ${username}`;
+        }
+    }
+    
+    // 根据用户角色控制用户管理功能的显示
+    const createUserSection = document.getElementById('create-user-section');
+    if (createUserSection) {
+        if (isRootUser()) {
+            createUserSection.style.display = '';
+        } else {
+            createUserSection.style.display = 'none';
+            // 为非root用户显示提示信息
+            const userTabContent = document.getElementById('tab-user');
+            if (userTabContent) {
+                const noPermissionMsg = document.createElement('p');
+                noPermissionMsg.textContent = '只有root用户才能创建新用户';
+                noPermissionMsg.className = 'permission-notice';
+                userTabContent.appendChild(noPermissionMsg);
+            }
         }
     }
 

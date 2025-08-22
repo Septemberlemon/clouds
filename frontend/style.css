@@ -4,6 +4,17 @@ body {
     margin: 0;
     padding: 0;
 }
+
+.permission-notice {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 15px;
+    margin: 20px 0;
+    border: 1px solid #ffeeba;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+}
 nav {
     background: #222;
     padding: 10px;
