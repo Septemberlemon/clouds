@@ -7,7 +7,7 @@ from datetime import date, datetime
 
 from ..database import get_db
 from .. import models, schemas
-from .token import get_current_creator
+from ..utils.auth import get_current_creator
 
 
 router = APIRouter(
