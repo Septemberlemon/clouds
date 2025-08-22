@@ -15,3 +15,12 @@ class GetToken(BaseModel):
 class CreateCreator(BaseModel):
     creator_name: str
     creator_password: str
+
+
+class RawDataResponse(BaseModel):
+    data: str
+    type: str
+
+
+    class Config:
+        from_attributes = True
