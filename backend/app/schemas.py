@@ -2,13 +2,6 @@ from pydantic import BaseModel
 from datetime import date
 
 
-class AccountCreate(BaseModel):
-    country: str
-    phone: str
-    password: str
-    date: date
-
-
 class Token(BaseModel):
     access_token: str
     token_type: str

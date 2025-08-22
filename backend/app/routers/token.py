@@ -54,7 +54,7 @@ def require_root(current_creator: models.Creators = Depends(get_current_creator)
     return current_creator
 
 
-@router.post("/get-token")
+@router.post("/get-token", response_model=schemas.Token)
 def get_token(creator: schemas.GetToken, db: Session = Depends(get_db)):
     db_creator = db.query(models.Creators).filter(models.Creators.name == creator.name).first()
     if not db_creator:
@@ -65,7 +65,7 @@ def get_token(creator: schemas.GetToken, db: Session = Depends(get_db)):
     payload = {"sub": creator.name, "exp": expire}
     token = jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
-    return {"access_token": token, "token_type": "bearer"}
+    return schemas.Token(access_token=token, token_type="Bearer")
 
 
 @router.post("/create-creator")
