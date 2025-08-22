@@ -52,18 +52,10 @@ async def create_new_account(file: UploadFile,
             creator_id=current_creator.id,
         )
         stmt = stmt.on_duplicate_key_update(
+            country=stmt.inserted.country,
             password=stmt.inserted.password,
             date=stmt.inserted.date,
             creator_id=stmt.inserted.creator_id,
         )
         db.execute(stmt)
         db.commit()
-
-
-# @router.delete("/delete/{phone}")
-# def delete_account_by_phone(phone: str, db: Session = Depends(get_db)):
-#     db_account = db.query(models.Accounts).filter(models.Account.phone == phone).first()
-#     if not db_account:
-#         raise HTTPException(status_code=404, detail="Account not found")
-#     db.delete(db_account)
-#     db.commit()
