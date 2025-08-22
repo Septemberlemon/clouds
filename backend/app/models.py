@@ -4,9 +4,9 @@ from .database import Base
 
 class Accounts(Base):
     __tablename__ = "accounts"
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True)
     country = Column(String(10), nullable=False)
-    phone = Column(String(21), nullable=False, index=True)
+    phone = Column(String(21), nullable=False, unique=True)
     password = Column(String(21), nullable=False)
     date = Column(Date, nullable=False)
     creator_id = Column(Integer, nullable=False)
@@ -14,15 +14,15 @@ class Accounts(Base):
 
 class Creators(Base):
     __tablename__ = "creators"
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String(20), nullable=False)
+    id = Column(Integer, primary_key=True)
+    name = Column(String(20), nullable=False, unique=True)
     password = Column(String(255), nullable=False)
 
 
 class RawData(Base):
     __tablename__ = "raw_data"
-    id = Column(Integer, primary_key=True, index=True)
-    phone = Column(String(21), nullable=False, index=True)
-    email = Column(String(255), nullable=False)
+    id = Column(Integer, primary_key=True)
+    data = Column(String(255), nullable=False, unique=True)
+    type = Column(String(20), nullable=False)
     is_used = Column(Boolean, nullable=False)
-    user_id = Column(Integer, nullable=True)
+    owner_id = Column(Integer, nullable=False)
