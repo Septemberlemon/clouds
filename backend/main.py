@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import Base, engine
-from app.routers import account, token, raw_data
+from app.routers import account, token, raw_data, manage_users
 
 
 Base.metadata.create_all(bind=engine)
@@ -11,6 +11,7 @@ app = FastAPI()
 app.include_router(account.router)
 app.include_router(token.router)
 app.include_router(raw_data.router)
+app.include_router(manage_users.router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -22,4 +23,4 @@ app.add_middleware(
 
 @app.get("/")
 def read_root():
-    return {"message": "Welcome to the Accounts API"}
+    return {"message": "This is Clouds"}
