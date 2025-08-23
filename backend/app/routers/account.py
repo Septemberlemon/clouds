@@ -29,6 +29,11 @@ def get_info_from_filename(filename: str) -> tuple[str, str, str, date]:
 
     country, phone, password, mon, day = m.groups()
     y = datetime.now().year  # 加上系统年份
+    if datetime.now().month < int(mon):
+        y -= 1
+    elif datetime.now().month == int(mon):
+        if datetime.now().day < int(day):
+            y -= 1
     mon_i, day_i = int(mon), int(day)
     try:
         d = date(y, mon_i, day_i)
@@ -43,19 +48,19 @@ async def create_new_account(file: UploadFile,
                              current_creator: models.Creators = Depends(get_current_creator)):
     with open(f"/data/disk/{file.filename}", "wb") as f:
         f.write(await file.read())
-        country, phone, password, date = get_info_from_filename(file.filename)
-        stmt = mysql_insert(models.Accounts).values(
-            country=country,
-            phone=phone,
-            password=password,
-            date=date,
-            creator_id=current_creator.id,
-        )
-        stmt = stmt.on_duplicate_key_update(
-            country=stmt.inserted.country,
-            password=stmt.inserted.password,
-            date=stmt.inserted.date,
-            creator_id=stmt.inserted.creator_id,
-        )
-        db.execute(stmt)
-        db.commit()
+    country, phone, password, date = get_info_from_filename(file.filename)
+    stmt = mysql_insert(models.Accounts).values(
+        country=country,
+        phone=phone,
+        password=password,
+        date=date,
+        creator_id=current_creator.id,
+    )
+    stmt = stmt.on_duplicate_key_update(
+        country=stmt.inserted.country,
+        password=stmt.inserted.password,
+        date=stmt.inserted.date,
+        creator_id=stmt.inserted.creator_id,
+    )
+    db.execute(stmt)
+    db.commit()

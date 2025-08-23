@@ -29,12 +29,3 @@ def get_token(creator: schemas.GetToken, db: Session = Depends(get_db)):
     token = jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
     return schemas.Token(access_token=token, token_type="Bearer")
-
-
-@router.post("/create-creator")
-def create_creator(data: schemas.CreateCreator, db: Session = Depends(get_db),
-                   current_user: models.Creators = Depends(require_root)):
-    db_creator = models.Creators(name=data.creator_name, password=get_password_hash(data.creator_password))
-    db.add(db_creator)
-    db.commit()
-    db.refresh(db_creator)
