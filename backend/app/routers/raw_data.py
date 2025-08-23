@@ -68,18 +68,27 @@ def search_raw_data(
         data: str | None = None,
         dtype: str | None = None,
         is_used: bool | None = None,
-        owner_id: int | None = None,
+        owner_name: str | None = None,
         db: Session = Depends(get_db),
         current_creator: models.Creators = Depends(get_current_creator)):
     search_all = False
-    if owner_id is None:
+    if owner_name is None:
         if current_creator.name == ADMINISTRATOR_NAME:
             search_all = True
         else:
             owner_id = current_creator.id
     else:
-        if owner_id != current_creator.id and current_creator.name != ADMINISTRATOR_NAME:
-            raise HTTPException(status_code=403, detail="无法查询他人数据")
+        if current_creator.name == ADMINISTRATOR_NAME:
+            query = db.query(models.Creators).filter(models.Creators.name == owner_name).first()
+            if query:
+                owner_id = query.id
+            else:
+                return []
+        else:
+            if owner_name != current_creator.name:
+                raise HTTPException(status_code=403, detail="无法查询他人数据")
+            else:
+                owner_id = current_creator.id
     query = db.query(models.RawData)
     if not search_all:
         query = query.filter(models.RawData.owner_id == owner_id)

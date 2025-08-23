@@ -75,18 +75,27 @@ def search_accounts(
         phone: str | None = None,
         date_begin: date | None = None,
         date_end: date | None = None,
-        search_id: int | None = None,
+        search_name: str | None = None,
         db: Session = Depends(get_db),
         current_creator: models.Creators = Depends(get_current_creator)):
     search_all = False
-    if search_id is None:
+    if search_name is None:
         if current_creator.name == ADMINISTRATOR_NAME:
             search_all = True
         else:
             search_id = current_creator.id
     else:
-        if search_id != current_creator.id and current_creator.name != ADMINISTRATOR_NAME:
-            raise HTTPException(status_code=403, detail="无法查询他人数据")
+        if current_creator.name == ADMINISTRATOR_NAME:
+            query = db.query(models.Accounts).filter(models.Accounts.name == search_name).first()
+            if query:
+                search_id = query.id
+            else:
+                return []
+        else:
+            if search_name != current_creator.name:
+                raise HTTPException(status_code=403, detail="无法查询他人数据")
+            else:
+                search_id = current_creator.id
     query = db.query(models.Accounts)
     if not search_all:
         query = query.filter(models.Accounts.creator_id == search_id)
