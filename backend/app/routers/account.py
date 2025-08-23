@@ -1,13 +1,15 @@
 import re
 from pathlib import Path
-from fastapi import APIRouter, Depends, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, Query
 from sqlalchemy.orm import Session
 from sqlalchemy.dialects.mysql import insert as mysql_insert
 from datetime import date, datetime
+from typing import Annotated
 
 from ..database import get_db
 from .. import models, schemas
 from ..utils.auth import get_current_creator
+from ..config.auth_config import *
 
 
 router = APIRouter(
@@ -64,3 +66,36 @@ async def create_new_account(file: UploadFile,
     )
     db.execute(stmt)
     db.commit()
+
+
+@router.get("/search")
+def search_accounts(
+        country: str | None = None,
+        phone: str | None = None,
+        date_begin: date | None = None,
+        date_end: date | None = None,
+        search_id: int | None = None,
+        db: Session = Depends(get_db),
+        current_creator: models.Creators = Depends(get_current_creator)):
+    search_all = False
+    if search_id is None:
+        if current_creator.name == ADMINISTRATOR_NAME:
+            search_all = True
+        else:
+            search_id = current_creator.id
+    else:
+        if search_id != current_creator.id and current_creator.name != ADMINISTRATOR_NAME:
+            raise HTTPException(status_code=403, detail="无法查询他人数据")
+    query = db.query(models.Accounts)
+    if not search_all:
+        query = query.filter(models.Accounts.creator_id == search_id)
+    if country:
+        query = query.filter(models.Accounts.country == country)
+    if phone:
+        query = query.filter(models.Accounts.phone == phone)
+    if date_begin:
+        query = query.filter(models.Accounts.date >= date_begin)
+    if date_end:
+        query = query.filter(models.Accounts.date <= date_end)
+    accounts = query.all()
+    return accounts
