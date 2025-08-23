@@ -7,11 +7,13 @@ from typing import List
 from ..database import get_db
 from .. import models, schemas
 from ..utils.auth import get_current_creator
+from ..config.auth_config import *
 
 
 router = APIRouter(prefix="/raw_data", tags=["raw_data"])
 
 
+# 提供给脚本端调用
 @router.get("/get-data", response_model=List[schemas.RawDataResponse])
 def get_data(dtype: str,
              num: Annotated[int | None, Query(le=10)] = 1,
@@ -30,6 +32,7 @@ def get_data(dtype: str,
     return results
 
 
+# 提供给管理界面，负责上传余料数据文件
 @router.post("/upload-data")
 async def upload_data(data: UploadFile, db: Session = Depends(get_db),
                       current_creator: models.Creators = Depends(get_current_creator)):
@@ -58,3 +61,33 @@ async def upload_data(data: UploadFile, db: Session = Depends(get_db),
         raise HTTPException(status_code=500, detail=str(e))
 
     return {"message": "Data uploaded"}
+
+
+@router.get("/search")
+def search_raw_data(
+        data: str | None = None,
+        dtype: str | None = None,
+        is_used: bool | None = None,
+        owner_id: int | None = None,
+        db: Session = Depends(get_db),
+        current_creator: models.Creators = Depends(get_current_creator)):
+    search_all = False
+    if owner_id is None:
+        if current_creator.name == ADMINISTRATOR_NAME:
+            search_all = True
+        else:
+            owner_id = current_creator.id
+    else:
+        if owner_id != current_creator.id and current_creator.name != ADMINISTRATOR_NAME:
+            raise HTTPException(status_code=403, detail="无法查询他人数据")
+    query = db.query(models.RawData)
+    if not search_all:
+        query = query.filter(models.RawData.owner_id == owner_id)
+    if data:
+        query = query.filter(models.RawData == data)
+    if dtype:
+        query = query.filter(models.RawData.type == dtype)
+    if is_used is not None:
+        query = query.filter(models.RawData.is_used == is_used)
+    accounts = query.all()
+    return accounts
