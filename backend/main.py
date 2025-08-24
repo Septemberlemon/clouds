@@ -12,9 +12,10 @@ app.include_router(account.router)
 app.include_router(token.router)
 app.include_router(raw_data.router)
 app.include_router(manage_users.router)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://ash", "http://43.134.124.245"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
