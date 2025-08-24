@@ -89,9 +89,6 @@ document.getElementById('create-user-form').onsubmit = async function (e) {
 async function filterBackups() {
     // 检查登录状态
     if (!checkLoginStatus()) return;
-
-    const keyword = document.getElementById('backup-filter').value.trim();
-
     try {
         // 这里应调用后端接口获取备份包列表并筛选
         // 由于后端API可能尚未实现，这里使用模拟数据
@@ -100,18 +97,32 @@ async function filterBackups() {
         //     headers: getAuthHeader()
         // });
         // const data = await response.json();
+        let request = API_BASE_URL + "/account/search"
+        debugger;
+        // 获取输入框的数据
+        const country = document.getElementById('account-country').value;
+        const beginDate = document.getElementById('account-begin-date').value;
+        const endDate = document.getElementById('account-end-date').value;
+        const username = document.getElementById('account-search-name').value;
+        const phone = document.getElementById('account-phone').value;
+
+        console.log('Country:', country);
+        console.log('Begin Date:', beginDate);
+        console.log('End Date:', endDate);
+        console.log('Username:', username);
+        console.log('Phone:', phone);
 
         // 模拟数据
-        const dummy = ['backup-20230801.zip', 'backup-20230802.zip', 'test.zip'];
-        const filtered = dummy.filter(name => name.includes(keyword));
-
-        const ul = document.getElementById('backup-list');
-        ul.innerHTML = '';
-        filtered.forEach(name => {
-            const li = document.createElement('li');
-            li.textContent = name;
-            ul.appendChild(li);
-        });
+        // const dummy = ['backup-20230801.zip', 'backup-20230802.zip', 'test.zip'];
+        // const filtered = dummy.filter(name => name.includes(keyword));
+        //
+        // const ul = document.getElementById('backup-list');
+        // ul.innerHTML = '';
+        // filtered.forEach(name => {
+        //     const li = document.createElement('li');
+        //     li.textContent = name;
+        //     ul.appendChild(li);
+        // });
     } catch (error) {
         console.error('获取备份包列表错误:', error);
     }

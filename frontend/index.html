@@ -8,7 +8,7 @@
 <body>
 <nav>
     <div class="nav-buttons">
-        <button onclick="showTab('user')">用户管理</button>
+        <button onclick=showTab('user')>用户管理</button>
         <button onclick="showTab('backup')">备份包管理</button>
         <button onclick="showTab('material')">余料库管理</button>
         <button onclick="showTab('stats')">账号统计</button>
@@ -35,8 +35,12 @@
     <!-- 备份包管理 -->
     <section id="tab-backup" class="tab" style="display:none;">
         <h2>备份包管理</h2>
-        <input type="text" id="backup-filter" placeholder="筛选关键字">
-        <button onclick="filterBackups()">筛选</button>
+        <input type="text" id="account-country" placeholder="账号所属国家">
+        <input type="date" id="account-begin-date" placeholder="开始日期">
+        <input type="date" id="account-end-date" placeholder="结束日期">
+        <input type="text" id="account-search-name" placeholder="所属用户名">
+        <input type="text" id="account-phone" placeholder="账号电话">
+        <button onclick=filterBackups()>筛选备份包</button>
         <ul id="backup-list"></ul>
     </section>
 
