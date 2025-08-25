@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile, Query
 from sqlalchemy.orm import Session
 from sqlalchemy.dialects.mysql import insert as mysql_insert
 from datetime import date, datetime
-from typing import Annotated
+from shutil import copyfileobj
 
 from ..database import get_db
 from .. import models, schemas
@@ -49,7 +49,7 @@ async def create_new_account(file: UploadFile,
                              db: Session = Depends(get_db),
                              current_creator: models.Creators = Depends(get_current_creator)):
     with open(f"/data/disk/{file.filename}", "wb") as f:
-        f.write(await file.read())
+        copyfileobj(file.file, f)
     country, phone, password, date = get_info_from_filename(file.filename)
     stmt = mysql_insert(models.Accounts).values(
         country=country,
