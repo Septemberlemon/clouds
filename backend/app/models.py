@@ -29,6 +29,8 @@ class Creators(Base):
     id = Column(Integer, primary_key=True)
     name = Column(String(20), nullable=False, unique=True)
     password = Column(String(255), nullable=False)
+    created_at = Column(Date, nullable=False)
+    status = Column(Boolean, nullable=False, default=True)
 
 
 class RawData(Base):

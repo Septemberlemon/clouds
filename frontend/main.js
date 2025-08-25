@@ -60,7 +60,7 @@ document.getElementById('create-user-form').onsubmit = async function (e) {
 
     try {
         // 调用后端接口创建用户
-        const response = await fetch(`${API_BASE_URL}/token/create-creator`, {
+        const response = await fetch(`${API_BASE_URL}/users/create`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

@@ -51,6 +51,12 @@ async def create_new_account(file: UploadFile,
                              x_content_md5: Annotated[str | None, Header()] = None,
                              db: Session = Depends(get_db),
                              current_creator: models.Creators = Depends(get_current_creator)):
+    if x_content_md5:
+        hash_md5 = hashlib.md5()
+        while chunk := await file.read(4096):
+            hash_md5.update(chunk)
+        if x_content_md5 != hash_md5.hexdigest():
+            raise HTTPException(status_code=400, detail="md5校验失败")
     with open(f"/data/disk/{file.filename}", "wb") as f:
         copyfileobj(file.file, f)
     country, phone, password, date = get_info_from_filename(file.filename)
