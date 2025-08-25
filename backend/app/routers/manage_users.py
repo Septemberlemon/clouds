@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from typing import Annotated
+from datetime import date
 
 from .. import schemas, models
 from ..database import get_db
@@ -16,7 +18,12 @@ def create_user(data: schemas.CreateCreator, db: Session = Depends(get_db),
                 current_user: models.Creators = Depends(require_root)):
     query = db.query(models.Creators).filter(models.Creators.name == data.creator_name)
     if query.count() == 0:
-        db_creator = models.Creators(name=data.creator_name, password=get_password_hash(data.creator_password))
+        db_creator = models.Creators(
+            name=data.creator_name,
+            password=get_password_hash(data.creator_password),
+            created_at=date.today(),
+            status=True,
+        )
         db.add(db_creator)
         db.commit()
         db.refresh(db_creator)
@@ -24,12 +31,40 @@ def create_user(data: schemas.CreateCreator, db: Session = Depends(get_db),
         raise HTTPException(status_code=400, detail="User already exists")
 
 
-@router.post("/search")
-def search_user(name: Annotated[str | None, Query(pattern=r"[a-zA-Z0-9]+$")] = None, db: Session = Depends(get_db),
-                current_user: models.Creators = Depends(require_root)):
+@router.post("/search", response_model=list[schemas.SearchUserResponse])
+def search_user(
+        name: Annotated[str | None, Query(pattern=r"[a-zA-Z0-9]+$")] = None,
+        db: Session = Depends(get_db),
+        current_user: models.Creators = Depends(require_root)
+):
     query = db.query(models.Creators)
+
+    # If 'name' parameter is provided, filter by 'name'
     if name:
         query = query.filter(models.Creators.name == name)
-    if query.count() == 0:
+
+    # Explicitly join the 'Accounts' table
+    query = query.outerjoin(models.Accounts, models.Accounts.creator_id == models.Creators.id)
+
+    # Group by the 'Creators' id and count the number of accounts
+    query = query.group_by(models.Creators.id).add_columns(
+        func.count(models.Accounts.id).label("num_accounts")
+    )
+
+    # Execute the query
+    results = query.all()
+
+    # If no creators are found, return an empty list
+    if not results:
         return []
-    return query.all()
+
+    # Format the response
+    return [
+        schemas.SearchUserResponse(
+            name=result[0].name,
+            created_at=result[0].created_at,
+            status=result[0].status,
+            num_accounts=result[1]  # The count of accounts for each creator
+        )
+        for result in results
+    ]

@@ -33,3 +33,10 @@ class SearchAccountResponse(BaseModel):
     password: str
     date: date
     creator_name: str
+
+
+class SearchUserResponse(BaseModel):
+    name: str
+    created_at: date
+    status: bool
+    num_accounts: int
