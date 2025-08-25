@@ -9,13 +9,13 @@ class Token(BaseModel):
 
 
 class GetToken(BaseModel):
-    name: str
-    password: str
+    name: str = Field(..., pattern=r"[A-Za-z0-9]+$")
+    password: str = Field(..., pattern=r"[A-Za-z0-9]+$")
 
 
 class CreateCreator(BaseModel):
-    creator_name: str
-    creator_password: str
+    creator_name: str = Field(..., pattern=r"[A-Za-z0-9]+$")
+    creator_password: str = Field(..., pattern=r"[A-Za-z0-9]+$")
 
 
 class RawDataResponse(BaseModel):

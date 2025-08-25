@@ -1,5 +1,5 @@
 // API基础URL，根据实际部署环境修改
-const API_BASE_URL = 'http://43.134.124.245:8000';
+const API_BASE_URL = 'http://backend1.yunznkj.com/api';
 
 // 检查登录状态
 function checkLoginStatus() {

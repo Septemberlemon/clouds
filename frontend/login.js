@@ -1,7 +1,7 @@
 // 登录页面的JavaScript逻辑
 
 // API基础URL，根据实际部署环境修改
-const API_BASE_URL = 'http://43.134.124.245:8000';
+const API_BASE_URL = 'http://backend1.yunznkj.com/api';
 
 // 登录表单提交处理
 document.getElementById('login-form').addEventListener('submit', async function (e) {
