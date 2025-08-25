@@ -16,7 +16,9 @@ router = APIRouter(prefix="/token", tags=["Token"])
 
 @router.post("/get-token", response_model=schemas.Token)
 def get_token(creator: schemas.GetToken, db: Session = Depends(get_db)):
-    db_creator = db.query(models.Creators).filter(models.Creators.name == creator.name).first()
+    db_creator = (db.query(models.Creators)
+                  .filter(models.Creators.name == creator.name,
+                          models.Creators.status == True).first())
     if not db_creator:
         raise HTTPException(status_code=404, detail="Creator not found")
     if not verify_password(creator.password, db_creator.password):
