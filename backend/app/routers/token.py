@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Depends, HTTPException
-import jwt
 from datetime import datetime, timedelta, UTC
 from fastapi import Depends, HTTPException
 from jose import JWTError, jwt

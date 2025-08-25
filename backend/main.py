@@ -15,7 +15,7 @@ app.include_router(manage_users.router)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://ash", "http://43.134.124.245"],
+    allow_origins=["http://ash", "http://43.134.124.245", "null", "http://backend1.yunznkj.com"],
     allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
     allow_credentials=True,
     allow_methods=["*"],

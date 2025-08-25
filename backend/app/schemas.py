@@ -3,13 +3,6 @@ from typing import Annotated, Literal
 from datetime import date
 
 
-class FilterParams(BaseModel):
-    limit: int = Field(100, gt=0, le=100)
-    offset: int = Field(0, ge=0)
-    order_by: Literal["created_at", "updated_at"] = Field(...)
-    tags: list[str] = []
-
-
 class Token(BaseModel):
     access_token: str
     token_type: str
@@ -32,3 +25,11 @@ class RawDataResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class SearchAccountResponse(BaseModel):
+    country: str
+    phone: str
+    password: str
+    date: date
+    creator_name: str

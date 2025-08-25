@@ -1,10 +1,12 @@
 import re
 from pathlib import Path
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, Query
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, Header
+from sqlalchemy.orm import Session, joinedload
 from sqlalchemy.dialects.mysql import insert as mysql_insert
 from datetime import date, datetime
 from shutil import copyfileobj
+from typing import Annotated
+import hashlib
 
 from ..database import get_db
 from .. import models, schemas
@@ -46,6 +48,7 @@ def get_info_from_filename(filename: str) -> tuple[str, str, str, date]:
 
 @router.post("/create")
 async def create_new_account(file: UploadFile,
+                             x_content_md5: Annotated[str | None, Header()] = None,
                              db: Session = Depends(get_db),
                              current_creator: models.Creators = Depends(get_current_creator)):
     with open(f"/data/disk/{file.filename}", "wb") as f:
@@ -66,10 +69,11 @@ async def create_new_account(file: UploadFile,
     )
     db.execute(stmt)
     db.commit()
+    return {"message": "上传成功"}
 
 
 # 备份包的筛选接口
-@router.get("/search")
+@router.get("/search", response_model=list[schemas.SearchAccountResponse])
 def search_accounts(
         country: str | None = None,
         phone: str | None = None,
@@ -96,7 +100,7 @@ def search_accounts(
                 raise HTTPException(status_code=403, detail="无法查询他人数据")
             else:
                 search_id = current_creator.id
-    query = db.query(models.Accounts)
+    query = db.query(models.Accounts).options(joinedload(models.Accounts.creator))
     if not search_all:
         query = query.filter(models.Accounts.creator_id == search_id)
     if country:

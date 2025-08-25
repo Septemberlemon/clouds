@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, Date, Boolean
+from sqlalchemy.orm import relationship
 from .database import Base
 
 
@@ -10,6 +11,17 @@ class Accounts(Base):
     password = Column(String(21), nullable=False)
     date = Column(Date, nullable=False)
     creator_id = Column(Integer, nullable=False)
+    creator = relationship(
+        "Creators",  # 目标模型的名字
+        primaryjoin="models.Accounts.creator_id == models.Creators.id",  # 明确的连接条件，就像 SQL 的 ON 子句
+        foreign_keys="[models.Accounts.creator_id]"  # 告诉 SQLAlchemy 哪个字段是“扮演”外键角色的
+    )
+
+    # 这个 property 保持不变，它依然非常有用
+    @property
+    def creator_name(self) -> str | None:
+        # 这里的 if self.creator 变得更加重要，因为无法保证 creator_id 一定有效
+        return self.creator.name if self.creator else None
 
 
 class Creators(Base):

@@ -90,39 +90,39 @@ async function filterBackups() {
     // 检查登录状态
     if (!checkLoginStatus()) return;
     try {
-        // 这里应调用后端接口获取备份包列表并筛选
-        // 由于后端API可能尚未实现，这里使用模拟数据
-        // 实际项目中应替换为真实API调用，例如：
-        // const response = await fetch(`${API_BASE_URL}/backups?filter=${encodeURIComponent(keyword)}`, {
-        //     headers: getAuthHeader()
-        // });
-        // const data = await response.json();
-        let request = API_BASE_URL + "/account/search"
-        debugger;
+        let request = API_BASE_URL + "/account/search?"
         // 获取输入框的数据
         const country = document.getElementById('account-country').value;
         const beginDate = document.getElementById('account-begin-date').value;
         const endDate = document.getElementById('account-end-date').value;
         const username = document.getElementById('account-search-name').value;
         const phone = document.getElementById('account-phone').value;
-
-        console.log('Country:', country);
-        console.log('Begin Date:', beginDate);
-        console.log('End Date:', endDate);
-        console.log('Username:', username);
-        console.log('Phone:', phone);
-
-        // 模拟数据
-        // const dummy = ['backup-20230801.zip', 'backup-20230802.zip', 'test.zip'];
-        // const filtered = dummy.filter(name => name.includes(keyword));
-        //
-        // const ul = document.getElementById('backup-list');
-        // ul.innerHTML = '';
-        // filtered.forEach(name => {
-        //     const li = document.createElement('li');
-        //     li.textContent = name;
-        //     ul.appendChild(li);
-        // });
+        if (country)
+            request += `country=${country}`;
+        if (beginDate)
+            request += `beginDate=${beginDate}`;
+        if (endDate)
+            request += `endDate=${endDate}`;
+        if (username)
+            request += `username=${username}`;
+        if (phone)
+            request += `phone=${phone}`;
+        if (request.endsWith("?"))
+            request = request.slice(0, -1);
+        const response = await window.fetch(
+            `${API_BASE_URL}/account/search`,
+            {headers: getAuthHeader()}
+        )
+        const data = await response.json();
+        const ul = document.getElementById('backup-list');
+        ul.innerHTML = '';
+        data.forEach(
+            account => {
+                const li = document.createElement('li');
+                li.textContent = account.country + account.phone + account.password + account.date + account.creator_name;
+                ul.appendChild(li);
+            }
+        );
     } catch (error) {
         console.error('获取备份包列表错误:', error);
     }
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function () {
             userInfoElement.textContent = `当前用户: ${username}`;
         }
     }
-    
+
     // 根据用户角色控制用户管理功能的显示
     const createUserSection = document.getElementById('create-user-section');
     if (createUserSection) {
@@ -247,7 +247,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 初始化页面
     showTab('user');
-    filterBackups();
+    // filterBackups();
     loadStats();
 });
 
