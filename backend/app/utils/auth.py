@@ -31,6 +31,8 @@ def get_current_creator(token: str = Depends(oauth2_scheme), db: Session = Depen
     creator = db.query(models.Creators).filter(models.Creators.name == username).first()
     if creator is None:
         raise credentials_exception
+    if not creator.status:
+        raise credentials_exception
     return creator
 
 
