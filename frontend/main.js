@@ -102,20 +102,19 @@ async function filterBackups() {
         if (endDate) params.append("date-end", endDate);
         if (username) params.append("search-name", username);
         if (phone) params.append("phone", phone);
-
-        if (params.toString())
-            const request = `${API_BASE_URL}/account/search?${params.toString()}`;
-        else
-            const request = `${API_BASE_URL}/account/search`;
+        let request = `${API_BASE_URL}/account/search?${params.toString()}`;
+        if (request.endsWith('?')) request = request.slice(0, -1);
         const response = await fetch(
-            `${API_BASE_URL}/account/search`,
+            request,
             {headers: getAuthHeader()});
         const data = await response.json();
         const ul = document.getElementById('backup-list');
+        ul.innerHTML = "";
         data.forEach(
             account => {
                 const li = document.createElement("li");
-                li.textContent = `${account.country} ${account.phone}`
+                li.textContent = `${account.country} ${account.phone} ${account.password} ${account.date} ${account.creator_name}`
+                ul.appendChild(li);
             }
         )
     } catch (error) {
