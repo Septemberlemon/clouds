@@ -54,7 +54,31 @@
     <!-- 余料库管理 -->
     <section id="tab-raw-data" class="tab" style="display:none;">
         <h2>余料库管理</h2>
+        <select id="raw-data-type">
+            <!-- 默认的提示选项 -->
+            <option value="" disabled selected>请选择余料类型</option>
 
+            <!-- 你指定的选项 -->
+            <option value="phone">电话</option>
+            <option value="email">电子邮箱</option>
+            <option value="all">全部</option>
+        </select>
+
+        <!-- 第二个：是否使用选择框 -->
+        <select id="raw-data-is-used">
+            <!-- 默认的提示选项 -->
+            <option value="" disabled selected>请选择是否使用</option>
+
+            <!-- 你指定的选项 -->
+            <option value="true">是</option>
+            <option value="false">否</option>
+            <option value="all">全部</option>
+        </select>
+
+        <input type="text" id="raw-data-owner-name" placeholder="所属用户名">
+        <input type="text" id="raw-data-data" placeholder="余料内容">
+        <button id="filter-raw-data">筛选余料库</button>
+        <ul id="raw-data-list"></ul>
     </section>
 
     <!-- 账号统计 -->

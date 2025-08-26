@@ -48,7 +48,7 @@ document.getElementById('login-form').addEventListener('submit', async function 
             // 延迟跳转，让用户看到成功消息
             setTimeout(() => {
                 // 登录成功，跳转到主页
-                window.location.href = 'index.html';
+                window.location.href = '../index.html';
             }, 1000);
         } else {
             // 登录失败，显示错误信息
@@ -91,6 +91,6 @@ window.addEventListener('DOMContentLoaded', function () {
     // 如果已有token，直接跳转到主页
     const token = localStorage.getItem('token');
     if (token) {
-        window.location.href = 'index.html';
+        window.location.href = '../index.html';
     }
 });

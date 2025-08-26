@@ -35,9 +35,7 @@ async function filterBackups() {
         )
     } catch (error) {
         console.error('获取备份包列表错误:', error);
-
     }
 }
-
 
 document.getElementById("filter-backup").addEventListener("click", filterBackups);

@@ -1,12 +1,34 @@
 import {API_BASE_URL} from "./config.js";
 
+// 切换标签页
+function showTab(tab) {
+    document.querySelectorAll('.tab').forEach(s => s.style.display = 'none');
+    document.getElementById('tab-' + tab).style.display = '';
+}
+
+// 点击导航按钮切换界面
+document.addEventListener('DOMContentLoaded', () => {
+    // 获取所有的导航按钮
+    const navButtons = document.querySelectorAll('.nav-button');
+
+    // 为每个按钮添加点击事件监听器
+    navButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // 从 data-tab 属性中获取要显示的tab名称
+            const tabName = button.dataset.tab;
+            // 调用我们的私有函数
+            showTab(tabName);
+        });
+    });
+});
+
 
 // 检查登录状态
 export function checkLoginStatus() {
     const token = localStorage.getItem('token');
     if (!token) {
         // 未登录，跳转到登录页
-        window.location.href = 'login.html';
+        window.location.href = './html/login.html';
         return false;
     }
 
@@ -40,12 +62,6 @@ export function getAuthHeader() {
     return {
         'Authorization': `${tokenType} ${token}`
     };
-}
-
-// 切换标签页
-function showTab(tab) {
-    document.querySelectorAll('.tab').forEach(s => s.style.display = 'none');
-    document.getElementById('tab-' + tab).style.display = '';
 }
 
 // 用户管理：新建用户
@@ -86,44 +102,6 @@ document.getElementById('create-user-form').onsubmit = async function (e) {
 };
 
 
-// 余料库管理：批量导入
-// document.getElementById('import-material-form').onsubmit = async function (e) {
-//     e.preventDefault();
-//
-//     // 检查登录状态
-//     if (!checkLoginStatus()) return;
-//
-//     const lines = this.batch.value.trim().split('\n').map(l => l.trim()).filter(Boolean);
-//
-//     try {
-//         // 这里应调用后端接口批量导入
-//         // 由于后端API可能尚未实现，这里使用模拟数据
-//         // 实际项目中应替换为真实API调用，例如：
-//         // const response = await fetch(`${API_BASE_URL}/materials/import`, {
-//         //     method: 'POST',
-//         //     headers: {
-//         //         'Content-Type': 'application/json',
-//         //         ...getAuthHeader()
-//         //     },
-//         //     body: JSON.stringify({ items: lines })
-//         // });
-//         // if (response.ok) {
-//         //     // 处理成功响应
-//         // }
-//
-//         // 模拟成功导入
-//         const ul = document.getElementById('material-list');
-//         lines.forEach(item => {
-//             const li = document.createElement('li');
-//             li.textContent = item;
-//             ul.appendChild(li);
-//         });
-//         this.reset();
-//     } catch (error) {
-//         console.error('批量导入错误:', error);
-//     }
-// };
-
 // 账号统计：模拟数据
 async function loadStats() {
     // 检查登录状态
@@ -162,7 +140,7 @@ function logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('token_type');
     localStorage.removeItem('username');
-    window.location.href = 'login.html';
+    window.location.href = './html/login.html';
 }
 
 // 检查是否为root用户
@@ -211,20 +189,3 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // 添加退出登录事件监听
 document.getElementById('logout-button')?.addEventListener('click', logout);
-
-
-// 导航按钮切换界面
-document.addEventListener('DOMContentLoaded', () => {
-    // 获取所有的导航按钮
-    const navButtons = document.querySelectorAll('.nav-button');
-
-    // 为每个按钮添加点击事件监听器
-    navButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            // 从 data-tab 属性中获取要显示的tab名称
-            const tabName = button.dataset.tab;
-            // 调用我们的私有函数
-            showTab(tabName);
-        });
-    });
-});
