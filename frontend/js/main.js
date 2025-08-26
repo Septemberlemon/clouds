@@ -1,8 +1,8 @@
-// API基础URL，根据实际部署环境修改
-const API_BASE_URL = 'http://backend1.yunznkj.com/api';
+import {API_BASE_URL} from "./config.js";
+
 
 // 检查登录状态
-function checkLoginStatus() {
+export function checkLoginStatus() {
     const token = localStorage.getItem('token');
     if (!token) {
         // 未登录，跳转到登录页
@@ -34,7 +34,7 @@ function showTokenExpiredMessage() {
 }
 
 // 获取认证头
-function getAuthHeader() {
+export function getAuthHeader() {
     const token = localStorage.getItem('token');
     const tokenType = localStorage.getItem('token_type') || 'bearer';
     return {
@@ -85,81 +85,44 @@ document.getElementById('create-user-form').onsubmit = async function (e) {
     }
 };
 
-// 备份包管理：筛选
-async function filterBackups() {
-    // 检查登录状态
-    if (!checkLoginStatus()) return;
-    try {
-        let params = new URLSearchParams();
-        // 获取输入框的数据
-        const country = document.getElementById('account-country').value;
-        const beginDate = document.getElementById('account-begin-date').value;
-        const endDate = document.getElementById('account-end-date').value;
-        const username = document.getElementById('account-search-name').value;
-        const phone = document.getElementById('account-phone').value;
-        if (country) params.append("country", country);
-        if (beginDate) params.append("date-begin", beginDate);
-        if (endDate) params.append("date-end", endDate);
-        if (username) params.append("search-name", username);
-        if (phone) params.append("phone", phone);
-        let request = `${API_BASE_URL}/account/search?${params.toString()}`;
-        if (request.endsWith('?')) request = request.slice(0, -1);
-        const response = await fetch(
-            request,
-            {headers: getAuthHeader()});
-        const data = await response.json();
-        const ul = document.getElementById('backup-list');
-        ul.innerHTML = "";
-        data.forEach(
-            account => {
-                const li = document.createElement("li");
-                li.textContent = `${account.country} ${account.phone} ${account.password} ${account.date} ${account.creator_name}`
-                ul.appendChild(li);
-            }
-        )
-    } catch (error) {
-        console.error('获取备份包列表错误:', error);
-
-    }
-}
 
 // 余料库管理：批量导入
-document.getElementById('import-material-form').onsubmit = async function (e) {
-    e.preventDefault();
-
-    // 检查登录状态
-    if (!checkLoginStatus()) return;
-
-    const lines = this.batch.value.trim().split('\n').map(l => l.trim()).filter(Boolean);
-
-    try {
-        // 这里应调用后端接口批量导入
-        // 由于后端API可能尚未实现，这里使用模拟数据
-        // 实际项目中应替换为真实API调用，例如：
-        // const response = await fetch(`${API_BASE_URL}/materials/import`, {
-        //     method: 'POST',
-        //     headers: {
-        //         'Content-Type': 'application/json',
-        //         ...getAuthHeader()
-        //     },
-        //     body: JSON.stringify({ items: lines })
-        // });
-        // if (response.ok) {
-        //     // 处理成功响应
-        // }
-
-        // 模拟成功导入
-        const ul = document.getElementById('material-list');
-        lines.forEach(item => {
-            const li = document.createElement('li');
-            li.textContent = item;
-            ul.appendChild(li);
-        });
-        this.reset();
-    } catch (error) {
-        console.error('批量导入错误:', error);
-    }
-};
+// document.getElementById('import-material-form').onsubmit = async function (e) {
+//     e.preventDefault();
+//
+//     // 检查登录状态
+//     if (!checkLoginStatus()) return;
+//
+//     const lines = this.batch.value.trim().split('\n').map(l => l.trim()).filter(Boolean);
+//
+//     try {
+//         // 这里应调用后端接口批量导入
+//         // 由于后端API可能尚未实现，这里使用模拟数据
+//         // 实际项目中应替换为真实API调用，例如：
+//         // const response = await fetch(`${API_BASE_URL}/materials/import`, {
+//         //     method: 'POST',
+//         //     headers: {
+//         //         'Content-Type': 'application/json',
+//         //         ...getAuthHeader()
+//         //     },
+//         //     body: JSON.stringify({ items: lines })
+//         // });
+//         // if (response.ok) {
+//         //     // 处理成功响应
+//         // }
+//
+//         // 模拟成功导入
+//         const ul = document.getElementById('material-list');
+//         lines.forEach(item => {
+//             const li = document.createElement('li');
+//             li.textContent = item;
+//             ul.appendChild(li);
+//         });
+//         this.reset();
+//     } catch (error) {
+//         console.error('批量导入错误:', error);
+//     }
+// };
 
 // 账号统计：模拟数据
 async function loadStats() {
@@ -248,3 +211,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // 添加退出登录事件监听
 document.getElementById('logout-button')?.addEventListener('click', logout);
+
+
+// 导航按钮切换界面
+document.addEventListener('DOMContentLoaded', () => {
+    // 获取所有的导航按钮
+    const navButtons = document.querySelectorAll('.nav-button');
+
+    // 为每个按钮添加点击事件监听器
+    navButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // 从 data-tab 属性中获取要显示的tab名称
+            const tabName = button.dataset.tab;
+            // 调用我们的私有函数
+            showTab(tabName);
+        });
+    });
+});
