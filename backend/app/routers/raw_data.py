@@ -10,7 +10,7 @@ from ..utils.auth import get_current_creator
 from ..config.auth_config import *
 
 
-router = APIRouter(prefix="/raw_data", tags=["raw_data"])
+router = APIRouter(prefix="/raw-data", tags=["raw_data"])
 
 
 # 提供给脚本端调用

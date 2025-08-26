@@ -90,41 +90,37 @@ async function filterBackups() {
     // 检查登录状态
     if (!checkLoginStatus()) return;
     try {
-        let request = API_BASE_URL + "/account/search?"
+        let params = new URLSearchParams();
         // 获取输入框的数据
         const country = document.getElementById('account-country').value;
         const beginDate = document.getElementById('account-begin-date').value;
         const endDate = document.getElementById('account-end-date').value;
         const username = document.getElementById('account-search-name').value;
         const phone = document.getElementById('account-phone').value;
-        if (country)
-            request += `country=${country}`;
-        if (beginDate)
-            request += `beginDate=${beginDate}`;
-        if (endDate)
-            request += `endDate=${endDate}`;
-        if (username)
-            request += `username=${username}`;
-        if (phone)
-            request += `phone=${phone}`;
-        if (request.endsWith("?"))
-            request = request.slice(0, -1);
-        const response = await window.fetch(
+        if (country) params.append("country", country);
+        if (beginDate) params.append("date-begin", beginDate);
+        if (endDate) params.append("date-end", endDate);
+        if (username) params.append("search-name", username);
+        if (phone) params.append("phone", phone);
+
+        if (params.toString())
+            const request = `${API_BASE_URL}/account/search?${params.toString()}`;
+        else
+            const request = `${API_BASE_URL}/account/search`;
+        const response = await fetch(
             `${API_BASE_URL}/account/search`,
-            {headers: getAuthHeader()}
-        )
+            {headers: getAuthHeader()});
         const data = await response.json();
         const ul = document.getElementById('backup-list');
-        ul.innerHTML = '';
         data.forEach(
             account => {
-                const li = document.createElement('li');
-                li.textContent = account.country + account.phone + account.password + account.date + account.creator_name;
-                ul.appendChild(li);
+                const li = document.createElement("li");
+                li.textContent = `${account.country} ${account.phone}`
             }
-        );
+        )
     } catch (error) {
         console.error('获取备份包列表错误:', error);
+
     }
 }
 
