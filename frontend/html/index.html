@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>管理后台</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tabs/user.css">
+    <link rel="stylesheet" href="../css/tabs/backup.css">
+    <link rel="stylesheet" href="../css/tabs/raw_data.css">
+    <link rel="stylesheet" href="../css/tabs/stats.css">
 </head>
 <body>
 <nav>
@@ -50,11 +54,7 @@
     <!-- 余料库管理 -->
     <section id="tab-material" class="tab" style="display:none;">
         <h2>余料库管理</h2>
-        <form id="import-material-form">
-            <textarea name="batch" rows="5" placeholder="每行一个号码或邮箱，支持批量导入"></textarea>
-            <button type="submit">批量导入</button>
-        </form>
-        <ul id="material-list"></ul>
+
     </section>
 
     <!-- 账号统计 -->
@@ -62,12 +62,15 @@
         <h2>账号统计</h2>
         <table>
             <thead>
-            <tr><th>日期</th><th>账号数量</th></tr>
+            <tr>
+                <th>日期</th>
+                <th>账号数量</th>
+            </tr>
             </thead>
             <tbody id="stats-table"></tbody>
         </table>
     </section>
 </main>
-<script src="main.js"></script>
+<script src="../js/main.js"></script>
 </body>
 </html>
