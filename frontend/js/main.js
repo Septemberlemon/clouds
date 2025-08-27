@@ -99,6 +99,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             // 为非root用户显示提示信息
             const userTabContent = document.getElementById('tab-user');
             if (userTabContent) {
+                userTabContent.innerHTML = "";
                 const noPermissionMsg = document.createElement('p');
                 noPermissionMsg.textContent = '只有管理员才能管理用户';
                 noPermissionMsg.className = 'permission-notice';
