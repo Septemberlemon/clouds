@@ -20,6 +20,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+// 退出登陆
+function logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('token_type');
+    localStorage.removeItem('username');
+    window.location.href = './html/login.html';
+}
+
+// 将退出登陆挂到对应按钮上
+document.getElementById('logout-button')?.addEventListener('click', logout);
+
 // 检查登录状态
 export function checkLoginStatus() {
     const token = localStorage.getItem('token');
@@ -36,20 +47,15 @@ export function checkLoginStatus() {
         const currentDate = new Date();
         const hoursPassed = (currentDate - loginDate) / (1000 * 60 * 60);
 
-        if (hoursPassed > 1) {
+        if (hoursPassed > 24 * 7) {
             // token已过期，清除登录信息并跳转到登录页
-            showTokenExpiredMessage();
+            alert('您的登录已过期，请重新登录');
+            logout();
             return false;
         }
     }
 
     return true;
-}
-
-// 显示token过期消息并登出
-function showTokenExpiredMessage() {
-    alert('您的登录已过期，请重新登录');
-    logout();
 }
 
 // 获取认证头
@@ -59,47 +65,6 @@ export function getAuthHeader() {
     return {
         'Authorization': `${tokenType} ${token}`
     };
-}
-
-// 账号统计：模拟数据
-async function loadStats() {
-    // 检查登录状态
-    if (!checkLoginStatus()) return;
-
-    try {
-        // 这里应调用后端接口获取统计数据
-        // 由于后端API可能尚未实现，这里使用模拟数据
-        // 实际项目中应替换为真实API调用，例如：
-        // const response = await fetch(`${API_BASE_URL}/stats`, {
-        //     headers: getAuthHeader()
-        // });
-        // const data = await response.json();
-
-        // 模拟数据
-        const dummy = [
-            {date: '2024-08-01', count: 12},
-            {date: '2024-08-02', count: 8},
-            {date: '2024-08-03', count: 15},
-        ];
-
-        const tbody = document.getElementById('stats-table');
-        tbody.innerHTML = '';
-        dummy.forEach(row => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `<td>${row.date}</td><td>${row.count}</td>`;
-            tbody.appendChild(tr);
-        });
-    } catch (error) {
-        console.error('获取统计数据错误:', error);
-    }
-}
-
-// 退出登录
-function logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('token_type');
-    localStorage.removeItem('username');
-    window.location.href = './html/login.html';
 }
 
 // 检查是否为root用户
@@ -145,6 +110,3 @@ document.addEventListener('DOMContentLoaded', function () {
     // filterBackups();
     loadStats();
 });
-
-// 添加退出登录事件监听
-document.getElementById('logout-button')?.addEventListener('click', logout);

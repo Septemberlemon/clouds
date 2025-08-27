@@ -8,6 +8,7 @@ from .. import schemas, models
 from ..database import get_db
 from ..utils.auth import require_root, get_current_creator
 from ..utils.hash_password import get_password_hash
+from ..config.auth_config import *
 
 
 router = APIRouter(prefix="/users", tags=["users"])
@@ -80,3 +81,10 @@ def ban_user(name: Annotated[str, Query(pattern=r"[a-zA-Z0-9]+$")],
     user_to_ban.status = False
     db.commit()
     return {"message": "User has been banned"}
+
+
+@router.get("/is-root")
+def is_root(db: Session = Depends(get_db), current_user: models.Creators = Depends(require_root)):
+    if current_user.name == ADMINISTRATOR_NAME:
+        return True
+    return False
