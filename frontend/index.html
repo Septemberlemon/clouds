@@ -95,7 +95,6 @@
     <!-- 用户管理 -->
     <section id="tab-user" class="tab" style="display:none">
         <h2>用户管理</h2>
-
         <div class="user-grid">
             <!-- 创建新用户 -->
             <div id="create-user-section" class="panel">
@@ -103,20 +102,11 @@
                 <form id="create-user-form" autocomplete="off">
                     <div class="field">
                         <label for="cu-username">用户名</label>
-                        <input type="text" id="cu-username" name="username" required minlength="3" maxlength="32"
-                               placeholder="例如：alice">
+                        <input type="text" id="cu-username" name="username" required minlength="3" maxlength="32">
                     </div>
                     <div class="field">
                         <label for="cu-password">密码</label>
-                        <input type="password" id="cu-password" name="password" required minlength="6"
-                               placeholder="至少 6 位">
-                    </div>
-                    <div class="field">
-                        <label for="cu-role">角色</label>
-                        <select id="cu-role" name="role">
-                            <option value="user">普通用户</option>
-                            <option value="admin">管理员</option>
-                        </select>
+                        <input type="password" id="cu-password" name="password" required minlength="6">
                     </div>
                     <button type="submit" class="btn primary">创建</button>
                 </form>
@@ -127,27 +117,9 @@
             <div id="filter-users-section" class="panel">
                 <h3>筛选用户</h3>
                 <form id="filter-user-form">
+                    <label for="filter-user">用户名</label>
                     <div class="field">
-                        <label for="fu-keyword">关键词</label>
-                        <input type="text" id="fu-keyword" name="keyword" placeholder="用户名 / 邮箱 / 电话">
-                    </div>
-                    <div class="inline-fields">
-                        <div class="field">
-                            <label for="fu-role">角色</label>
-                            <select id="fu-role" name="role">
-                                <option value="">全部</option>
-                                <option value="user">普通用户</option>
-                                <option value="admin">管理员</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="fu-status">状态</label>
-                            <select id="fu-status" name="status">
-                                <option value="">全部</option>
-                                <option value="active">正常</option>
-                                <option value="banned">封禁</option>
-                            </select>
-                        </div>
+                        <input type="text" id="filter-user" name="keyword">
                     </div>
                     <button type="submit" class="btn">筛选</button>
                 </form>
