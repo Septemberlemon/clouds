@@ -12,10 +12,10 @@
 <body>
 <nav>
     <div class="nav-buttons">
-        <button class="nav-button" data-tab="user">用户管理</button>
         <button class="nav-button" data-tab="backup">备份包管理</button>
         <button class="nav-button" data-tab="raw-data">余料库管理</button>
         <button class="nav-button" data-tab="stats">账号统计</button>
+        <button class="nav-button" data-tab="user">用户管理</button>
     </div>
     <div class="user-controls">
         <span id="user-info"></span>
@@ -23,22 +23,6 @@
     </div>
 </nav>
 <main>
-    <!-- 用户管理 -->
-    <section id="tab-user" class="tab" style="display:none">
-        <div id="create-user-section">
-            <h2>新建用户</h2>
-            <form id="create-user-form">
-                <label>用户名: <input type="text" name="username" required></label>
-                <label>密码: <input type="password" name="password" required></label>
-                <button type="submit">创建</button>
-            </form>
-            <div id="user-message"></div>
-        </div>
-        <div id="manage-users">
-            <ul id="filtered-users"></ul>
-        </div>
-    </section>
-
     <!-- 备份包管理 -->
     <section id="tab-backup" class="tab" style="display:none;">
         <h2>备份包管理</h2>
@@ -82,7 +66,7 @@
             <!-- 上传区 -->
             <div class="uploader">
                 <h3>上传文件</h3>
-                <input type="file" id="upload-file" />
+                <input type="file" id="upload-file"/>
                 <button id="upload-btn">上传</button>
                 <div id="upload-progress-wrap">
                     <div id="upload-progress"></div>
@@ -106,6 +90,99 @@
             </thead>
             <tbody id="stats-table"></tbody>
         </table>
+    </section>
+
+    <!-- 用户管理 -->
+    <section id="tab-user" class="tab" style="display:none">
+        <h2>用户管理</h2>
+
+        <div class="user-grid">
+            <!-- 创建新用户 -->
+            <div id="create-user-section" class="panel">
+                <h3>创建新用户</h3>
+                <form id="create-user-form" autocomplete="off">
+                    <div class="field">
+                        <label for="cu-username">用户名</label>
+                        <input type="text" id="cu-username" name="username" required minlength="3" maxlength="32"
+                               placeholder="例如：alice">
+                    </div>
+                    <div class="field">
+                        <label for="cu-password">密码</label>
+                        <input type="password" id="cu-password" name="password" required minlength="6"
+                               placeholder="至少 6 位">
+                    </div>
+                    <div class="field">
+                        <label for="cu-role">角色</label>
+                        <select id="cu-role" name="role">
+                            <option value="user">普通用户</option>
+                            <option value="admin">管理员</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn primary">创建</button>
+                </form>
+                <div id="user-message" class="message" aria-live="polite"></div>
+            </div>
+
+            <!-- 筛选用户 -->
+            <div id="filter-users-section" class="panel">
+                <h3>筛选用户</h3>
+                <form id="filter-user-form">
+                    <div class="field">
+                        <label for="fu-keyword">关键词</label>
+                        <input type="text" id="fu-keyword" name="keyword" placeholder="用户名 / 邮箱 / 电话">
+                    </div>
+                    <div class="inline-fields">
+                        <div class="field">
+                            <label for="fu-role">角色</label>
+                            <select id="fu-role" name="role">
+                                <option value="">全部</option>
+                                <option value="user">普通用户</option>
+                                <option value="admin">管理员</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="fu-status">状态</label>
+                            <select id="fu-status" name="status">
+                                <option value="">全部</option>
+                                <option value="active">正常</option>
+                                <option value="banned">封禁</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">筛选</button>
+                </form>
+
+                <ul id="filtered-users" class="user-list">
+                    <!-- JS 渲染用户列表 -->
+                </ul>
+            </div>
+
+            <!-- 封禁用户 -->
+            <div id="ban-user-section" class="panel">
+                <h3>封禁用户</h3>
+                <form id="ban-user-form" autocomplete="off">
+                    <div class="field">
+                        <label for="bu-username">用户名</label>
+                        <input type="text" id="bu-username" name="username" required placeholder="要封禁的用户名">
+                    </div>
+                    <div class="field">
+                        <label for="bu-duration">封禁时长</label>
+                        <select id="bu-duration" name="duration">
+                            <option value="1d">1 天</option>
+                            <option value="7d">7 天</option>
+                            <option value="30d">30 天</option>
+                            <option value="permanent">永久</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="bu-reason">原因（可选）</label>
+                        <input type="text" id="bu-reason" name="reason" maxlength="120" placeholder="违规原因说明">
+                    </div>
+                    <button type="submit" class="btn danger">封禁</button>
+                </form>
+                <div id="ban-message" class="message" aria-live="polite"></div>
+            </div>
+        </div>
     </section>
 </main>
 <script src="./js/main.js" type="module"></script>
