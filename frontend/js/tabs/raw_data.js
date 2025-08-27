@@ -38,3 +38,77 @@ async function filterRawData() {
 
 // 将筛选余料库的函数挂到按钮上
 document.getElementById("filter-raw-data").addEventListener("click", filterRawData)
+
+
+/** ========= 上传：fetch 版本 ========= */
+const fileInput = document.getElementById("upload-file");
+const uploadBtn = document.getElementById("upload-btn");
+const barWrap = document.getElementById("upload-progress-wrap");
+const bar = document.getElementById("upload-progress");
+
+function setProgress(pct) {
+    barWrap.style.display = "block";
+    bar.style.width = `${pct}%`;
+}
+
+// 可选：选择文件后清空进度
+fileInput.addEventListener("change", () => {
+    bar.style.width = "0%";
+    barWrap.style.display = "none";
+});
+
+async function uploadFile() {
+    if (!checkLoginStatus()) return;
+
+    const f = fileInput.files?.[0];
+    if (!f) {
+        alert("请先选择文件");
+        return;
+    }
+
+    // 简单大小/类型校验（按需调整）
+    const MAX = 20 * 1024 * 1024; // 20MB
+    if (f.size > MAX) {
+        alert("文件过大");
+        return;
+    }
+
+    const fd = new FormData();
+    // 字段名必须叫 "data" —— 对应后端 UploadFile 参数名
+    fd.append("data", f, f.name);
+
+    try {
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = "上传中...";
+        setProgress(20);
+
+        const res = await fetch(`${API_BASE_URL}/raw-data/upload-data`, {
+            method: "POST",
+            headers: {...getAuthHeader()}, // 别手动设 Content-Type
+            body: fd
+        });
+
+        setProgress(80);
+
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.detail || json.message || `HTTP ${res.status}`);
+
+        setProgress(100);
+        alert(json.message || "上传成功");
+
+        // 上传成功后，刷新列表（复用你的筛选逻辑）
+        await filterRawData();
+
+    } catch (e) {
+        alert(`上传失败：${e.message || e}`);
+    } finally {
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = "上传";
+        setTimeout(() => {
+            barWrap.style.display = "none";
+            bar.style.width = "0%";
+        }, 800);
+    }
+}
+
+uploadBtn.addEventListener("click", uploadFile);
