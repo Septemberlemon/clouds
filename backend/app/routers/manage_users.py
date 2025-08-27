@@ -46,7 +46,7 @@ def search_user(
     # If 'name' parameter is provided, filter by 'name'
     if name:
         query = query.filter(models.Creators.name == name)
-    if status:
+    if status is not None:
         query = query.filter(models.Creators.status == status)
     if date_begin:
         query = query.filter(models.Creators.created_at >= date_begin)
