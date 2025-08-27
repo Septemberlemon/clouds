@@ -35,6 +35,9 @@ def create_user(data: schemas.CreateCreator, db: Session = Depends(get_db),
 @router.post("/search", response_model=list[schemas.SearchUserResponse])
 def search_user(
         name: Annotated[str | None, Query(pattern=r"[a-zA-Z0-9]+$")] = None,
+        status: Annotated[bool | None, Query()] = None,
+        date_begin: Annotated[date | None, Query()] = None,
+        date_end: Annotated[date | None, Query()] = None,
         db: Session = Depends(get_db),
         current_user: models.Creators = Depends(require_root)
 ):
@@ -43,6 +46,12 @@ def search_user(
     # If 'name' parameter is provided, filter by 'name'
     if name:
         query = query.filter(models.Creators.name == name)
+    if status:
+        query = query.filter(models.Creators.status == status)
+    if date_begin:
+        query = query.filter(models.Creators.created_at >= date_begin)
+    if date_end:
+        query = query.filter(models.Creators.created_at <= date_end)
 
     # Explicitly join the 'Accounts' table
     query = query.outerjoin(models.Accounts, models.Accounts.creator_id == models.Creators.id)
