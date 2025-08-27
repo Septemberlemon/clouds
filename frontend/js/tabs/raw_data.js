@@ -2,6 +2,7 @@ import {API_BASE_URL} from "../config.js";
 import {getAuthHeader, checkLoginStatus} from "../main.js";
 
 
+// 筛选余料库的函数
 async function filterRawData() {
     if (!checkLoginStatus()) return;
     try {
@@ -35,4 +36,5 @@ async function filterRawData() {
     }
 }
 
+// 将筛选余料库的函数挂到按钮上
 document.getElementById("filter-raw-data").addEventListener("click", filterRawData)
