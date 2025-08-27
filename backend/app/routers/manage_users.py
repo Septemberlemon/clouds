@@ -80,11 +80,11 @@ def search_user(
     ]
 
 
-@router.post("ban-user")
+@router.post("/ban-user")
 def ban_user(name: Annotated[str, Query(pattern=r"[a-zA-Z0-9]+$")],
              db: Session = Depends(get_db),
              current_user: models.Creators = Depends(require_root)):
-    user_to_ban = db.query(models.Creators).filter(models.Creators.name == name)
+    user_to_ban = db.query(models.Creators).filter(models.Creators.name == name).first()
     if not user_to_ban:
         raise HTTPException(status_code=400, detail="User does not exist")
     user_to_ban.status = False
