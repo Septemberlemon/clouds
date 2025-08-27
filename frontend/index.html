@@ -102,11 +102,11 @@
                 <form id="create-user-form" autocomplete="off">
                     <div class="field">
                         <label for="cu-username">用户名</label>
-                        <input type="text" id="cu-username" name="username" required minlength="3" maxlength="32">
+                        <input type="text" id="cu-username" required minlength="3" maxlength="32">
                     </div>
                     <div class="field">
                         <label for="cu-password">密码</label>
-                        <input type="password" id="cu-password" name="password" required minlength="6">
+                        <input type="password" id="cu-password" required minlength="6">
                     </div>
                     <button type="submit" class="btn primary">创建</button>
                 </form>
@@ -117,43 +117,31 @@
             <div id="filter-users-section" class="panel">
                 <h3>筛选用户</h3>
                 <form id="filter-user-form">
-                    <label for="filter-user">用户名</label>
                     <div class="field">
-                        <input type="text" id="filter-user" name="keyword">
-                    </div>
-                    <button type="submit" class="btn">筛选</button>
-                </form>
-
-                <ul id="filtered-users" class="user-list">
-                    <!-- JS 渲染用户列表 -->
-                </ul>
-            </div>
-
-            <!-- 封禁用户 -->
-            <div id="ban-user-section" class="panel">
-                <h3>封禁用户</h3>
-                <form id="ban-user-form" autocomplete="off">
-                    <div class="field">
-                        <label for="bu-username">用户名</label>
-                        <input type="text" id="bu-username" name="username" required placeholder="要封禁的用户名">
+                        <input type="text" id="filter-user-name" placeholder="用户名">
                     </div>
                     <div class="field">
-                        <label for="bu-duration">封禁时长</label>
-                        <select id="bu-duration" name="duration">
-                            <option value="1d">1 天</option>
-                            <option value="7d">7 天</option>
-                            <option value="30d">30 天</option>
-                            <option value="permanent">永久</option>
+                        <select id="filter-user-status">
+                            <option value="" disabled selected>用户状态</option>
+                            <option value="true">正常</option>
+                            <option value="false">封禁中</option>
                         </select>
                     </div>
                     <div class="field">
-                        <label for="bu-reason">原因（可选）</label>
-                        <input type="text" id="bu-reason" name="reason" maxlength="120" placeholder="违规原因说明">
+                        <label for="filter-user-date-begin">创建日期晚于</label>
+                        <input type="date" id="filter-user-date-begin">
                     </div>
-                    <button type="submit" class="btn danger">封禁</button>
+                    <div class="field">
+                        <label for="filter-user-date-end">创建日期早于</label>
+                        <input type="date" id="filter-user-date-end">
+                    </div>
+                    <button type="submit" class="btn">筛选</button>
                 </form>
-                <div id="ban-message" class="message" aria-live="polite"></div>
             </div>
+
+            <ul id="filtered-users" class="user-list">
+                <!-- JS 渲染用户列表 -->
+            </ul>
         </div>
     </section>
 </main>
