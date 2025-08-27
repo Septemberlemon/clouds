@@ -90,25 +90,20 @@ document.addEventListener('DOMContentLoaded', async function () {
             userInfoElement.textContent = `当前用户: ${username}`;
         }
     }
+    showTab("backup");
 
     // 根据用户角色控制用户管理功能的显示
     const createUserSection = document.getElementById('create-user-section');
     if (createUserSection) {
-        if (await isRootUser()) {
-            createUserSection.style.display = '';
-        } else {
-            createUserSection.style.display = 'none';
+        if (!await isRootUser()) {
             // 为非root用户显示提示信息
             const userTabContent = document.getElementById('tab-user');
             if (userTabContent) {
                 const noPermissionMsg = document.createElement('p');
-                noPermissionMsg.textContent = '只有root用户才能创建新用户';
+                noPermissionMsg.textContent = '只有管理员才能管理用户';
                 noPermissionMsg.className = 'permission-notice';
                 userTabContent.appendChild(noPermissionMsg);
             }
         }
     }
-    //
-    // // 初始化页面
-    // showTab('user');
 });
