@@ -87,6 +87,8 @@ def ban_user(name: Annotated[str, Query(pattern=r"[a-zA-Z0-9]+$")],
     user_to_ban = db.query(models.Creators).filter(models.Creators.name == name).first()
     if not user_to_ban:
         raise HTTPException(status_code=400, detail="User does not exist")
+    if not user_to_ban.status:
+        raise HTTPException(status_code=400, detail="User has already been banned")
     user_to_ban.status = False
     db.commit()
     return {"message": "User has been banned"}
@@ -99,6 +101,8 @@ def unban_user(name: Annotated[str, Query(pattern=r"[a-zA-Z0-9]+$")],
     user_to_unban = db.query(models.Creators).filter(models.Creators.name == name).first()
     if not user_to_unban:
         raise HTTPException(status_code=400, detail="User does not exist")
+    if user_to_unban.status:
+        raise HTTPException(status_code=400, detail="User has not been banned")
     user_to_unban.status = True
     db.commit()
     return {"message": "User has been unbanned"}
