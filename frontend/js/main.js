@@ -1,4 +1,6 @@
 // 切换标签页
+import {API_BASE_URL} from "./config.js";
+
 function showTab(tab) {
     document.querySelectorAll('.tab').forEach(s => s.style.display = 'none');
     document.getElementById('tab-' + tab).style.display = '';
@@ -68,13 +70,15 @@ export function getAuthHeader() {
 }
 
 // 检查是否为root用户
-function isRootUser() {
-    const username = localStorage.getItem('username');
-    return username === 'root';
+async function isRootUser() {
+    const response = await fetch(
+        `${API_BASE_URL}/users/is-root`,
+        {headers: getAuthHeader()});
+    return await response.json();
 }
 
 // 初始化
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', async function () {
     // 检查登录状态
     if (!checkLoginStatus()) return;
 
@@ -90,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 根据用户角色控制用户管理功能的显示
     const createUserSection = document.getElementById('create-user-section');
     if (createUserSection) {
-        if (isRootUser()) {
+        if (await isRootUser()) {
             createUserSection.style.display = '';
         } else {
             createUserSection.style.display = 'none';
@@ -104,9 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     }
-
-    // 初始化页面
-    showTab('user');
-    // filterBackups();
-    loadStats();
+    //
+    // // 初始化页面
+    // showTab('user');
 });

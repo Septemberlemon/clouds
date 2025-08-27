@@ -1,6 +1,16 @@
 // 登录页面的JavaScript逻辑
 import {API_BASE_URL} from "./config.js";
 
+
+// 页面加载时检查是否已登录
+window.addEventListener('DOMContentLoaded', function () {
+    // 如果已有token，直接跳转到主页
+    const token = localStorage.getItem('token');
+    if (token) {
+        window.location.href = '../index.html';
+    }
+});
+
 // 登录表单提交处理
 document.getElementById('login-form').addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -85,12 +95,3 @@ function showSuccess(message) {
     errorElement.style.display = 'block';
     errorElement.className = 'login-error success';
 }
-
-// 页面加载时检查是否已登录
-window.addEventListener('DOMContentLoaded', function () {
-    // 如果已有token，直接跳转到主页
-    const token = localStorage.getItem('token');
-    if (token) {
-        window.location.href = '../index.html';
-    }
-});
