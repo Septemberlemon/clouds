@@ -2,6 +2,12 @@ import {API_BASE_URL} from "../config.js";
 import {getAuthHeader, checkLoginStatus} from "../main.js";
 
 
+function clearRawDataList() {
+    const ul = document.getElementById("raw-data-list");
+    ul.innerHTML = '';
+}
+
+
 // 筛选余料库的函数
 async function filterRawData() {
     if (!checkLoginStatus()) return;
@@ -22,7 +28,7 @@ async function filterRawData() {
             {headers: getAuthHeader()});
         const data = await response.json();
         const ul = document.getElementById('raw-data-list');
-        ul.innerHTML = "";
+        clearRawDataList();
         data.forEach(
             rawData => {
                 const li = document.createElement("li");
