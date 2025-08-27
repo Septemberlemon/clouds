@@ -2,11 +2,14 @@ import {API_BASE_URL} from "../config.js";
 import {getAuthHeader, checkLoginStatus} from "../main.js";
 
 
+// 清空筛选列表的函数
 function clearRawDataList() {
     const ul = document.getElementById("raw-data-list");
     ul.innerHTML = '';
 }
 
+// 将清空筛选列表的函数挂到清空按钮上
+document.getElementById("clear-raw-data-list").addEventListener("click", clearRawDataList)
 
 // 筛选余料库的函数
 async function filterRawData() {
