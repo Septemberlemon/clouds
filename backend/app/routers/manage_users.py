@@ -92,6 +92,18 @@ def ban_user(name: Annotated[str, Query(pattern=r"[a-zA-Z0-9]+$")],
     return {"message": "User has been banned"}
 
 
+@router.post("/unban-user")
+def unban_user(name: Annotated[str, Query(pattern=r"[a-zA-Z0-9]+$")],
+               db: Session = Depends(get_db),
+               current_user: models.Creators = Depends(require_root)):
+    user_to_unban = db.query(models.Creators).filter(models.Creators.name == name).first()
+    if not user_to_unban:
+        raise HTTPException(status_code=400, detail="User does not exist")
+    user_to_unban.status = True
+    db.commit()
+    return {"message": "User has been unbanned"}
+
+
 @router.get("/is-root")
 def is_root(db: Session = Depends(get_db), current_user: models.Creators = Depends(get_current_creator)):
     if current_user.name == ADMINISTRATOR_NAME:
