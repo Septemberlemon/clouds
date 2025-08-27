@@ -79,13 +79,9 @@
     align-items: center;
 }
 
-.raw-data-filters h3 {
-    margin: 0 0 12px;
-    font-size: 16px;
-    color: #333;
+.raw-data-filters #clear-raw-data-list {
     width: 100%;
-    text-align: center;
-    vertical-align: bottom;
+    height: 38px;
 }
 
 .raw-data-filters select {
