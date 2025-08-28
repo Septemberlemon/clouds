@@ -112,7 +112,7 @@ def reset_raw_data_usage(
         raise HTTPException(404, "raw data not found")
     if raw_data_to_be_refresh.owner_id != current_creator.id:
         if current_creator.name != ADMINISTRATOR_NAME:
-         raise HTTPException(400, "无权更改他人余料信息")
+            raise HTTPException(400, "无权更改他人余料信息")
     raw_data_to_be_refresh.is_used = False
     db.commit()
     return {"message": "Data refreshed"}
