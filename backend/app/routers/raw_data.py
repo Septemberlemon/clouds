@@ -116,3 +116,18 @@ def reset_raw_data_usage(
     raw_data_to_be_refresh.is_used = False
     db.commit()
     return {"message": "Data refreshed"}
+
+
+@router.post("/upload-anomalous-raw-data")
+def upload_anomalous_raw_data(
+        anomalous_raw_data: schemas.UploadAnomalousRawData,
+        db: Session = Depends(get_db),
+        current_creator: models.Creators = Depends(get_current_creator)):
+    new_anomalous_raw_data = models.RawDataAnomalies(
+        data=anomalous_raw_data.data,
+        status=anomalous_raw_data.status,
+        owner_id=current_creator.id,
+    )
+    db.add(new_anomalous_raw_data)
+    db.commit()
+    return {"message": "upload anomalous raw data successfully"}
