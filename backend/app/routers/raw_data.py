@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Query, Depends, UploadFile, HTTPException
+from fastapi import APIRouter, Query, Depends, UploadFile, HTTPException, Body
 from typing import Annotated
 from sqlalchemy.orm import Session
 from sqlalchemy.dialects.mysql import insert as mysql_insert
@@ -100,3 +100,16 @@ def search_raw_data(
         query = query.filter(models.RawData.is_used == is_used)
     accounts = query.all()
     return accounts
+
+
+@router.post("/reset-usage")
+def reset_raw_data_usage(
+        raw_data: Annotated[str, Body()],
+        db: Session = Depends(get_db),
+        current_creator: models.Creators = Depends(get_current_creator)):
+    raw_data_to_be_refresh = db.query(models.RawData).filter(models.RawData.data == raw_data).first()
+    if not raw_data_to_be_refresh:
+        raise HTTPException(404, "raw data not found")
+    raw_data_to_be_refresh.is_used = False
+    db.commit()
+    return {"message": "Data refreshed"}
