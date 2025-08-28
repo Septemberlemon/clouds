@@ -40,3 +40,8 @@ class SearchUserResponse(BaseModel):
     created_at: date
     status: bool
     num_accounts: int
+
+
+class UploadAnomalousRawData(BaseModel):
+    data: str
+    status: str
