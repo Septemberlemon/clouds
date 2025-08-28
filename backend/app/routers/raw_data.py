@@ -93,7 +93,7 @@ def search_raw_data(
     if not search_all:
         query = query.filter(models.RawData.owner_id == owner_id)
     if data:
-        query = query.filter(models.RawData == data)
+        query = query.filter(models.RawData.data == data)
     if dtype:
         query = query.filter(models.RawData.type == dtype)
     if is_used is not None:
