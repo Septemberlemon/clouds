@@ -40,3 +40,10 @@ class RawData(Base):
     type = Column(String(20), nullable=False)
     is_used = Column(Boolean, nullable=False)
     owner_id = Column(Integer, nullable=False)
+
+
+class RawDataAnomalies(Base):
+    __tablename__ = "raw_data_anomalies"
+    id = Column(Integer, primary_key=True)
+    data = Column(String(255), nullable=False, unique=True)
+    status = Column(String(10), nullable=False)
