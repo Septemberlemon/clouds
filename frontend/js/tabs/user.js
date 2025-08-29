@@ -18,49 +18,61 @@ function asBoolOrNull(string) {
 function renderUsers(users) {
     const ul = document.getElementById('filtered-users');
     ul.innerHTML = users.map(u => `
-    <li class="user-item" data-name="${u.name}" data-status="${u.status}">
-      <div class="row">
-        <span class="name">${u.name}</span>
-        <span class="meta">创建：${u.created_at} · 账户数：${u.num_accounts} · 状态：${u.status ? '正常' : '封禁中'}</span>
-        <button class="btn danger ban-btn">
-          ${u.status ? '封禁' : '解封'}
-        </button>
-      </div>
-    </li>
-  `).join('');
+  <li class="user-item" data-name="${u.name}" data-status="${u.status}">
+    <div class="row">
+      <span class="name">${u.name}</span>
+      <span class="meta">
+        创建：${u.created_at} · 账户数：${u.num_accounts}
+        <span class="status-badge" data-status="${u.status}"></span>
+      </span>
+      <button class="btn ban-btn ${u.status ? 'danger' : 'success'}"
+              data-action="${u.status ? 'ban' : 'unban'}">
+        ${u.status ? '封禁' : '解封'}
+      </button>
+    </div>
+  </li>
+`).join('');
+
 }
 
 // 事件委托：点击封禁/解封
 document.getElementById('filtered-users').addEventListener('click', async (e) => {
     const btn = e.target.closest('.ban-btn');
     if (!btn) return;
+
     const li = btn.closest('.user-item');
-    const name = li.dataset.name;
+    const name = li?.dataset.name;
     if (!name) return;
-    const status = asBoolOrNull(li.dataset.status);
-    if (status === null) return;
-    const token = localStorage.getItem('token');
-    if (!confirm(`确定${status ? "封禁" : "解封"}用户 ${name} ?`)) return;
+
+    const oldStatus = li.dataset.status === "true";    // true=正常, false=封禁
+    if (!confirm(`确定${oldStatus ? "封禁" : "解封"}用户 ${name} ?`)) return;
 
     try {
         const res = await fetch(
-            `${API_BASE_URL}/users/${status ? "ban-user" : "unban-user"}?name=${encodeURIComponent(name)}`,
-            {
-                method: 'POST',
-                headers: {'Authorization': `Bearer ${token}`}
-            });
+            `${API_BASE_URL}/users/${oldStatus ? "ban-user" : "unban-user"}?name=${encodeURIComponent(name)}`,
+            {method: 'POST', headers: getAuthHeader()} // 复用你的 getAuthHeader
+        );
         if (!res.ok) {
             const err = await res.json().catch(() => ({}));
-            throw new Error(err.detail || `${status ? "封禁" : "解封"}失败 (${res.status})`);
+            throw new Error(err.detail || `${oldStatus ? "封禁" : "解封"}失败 (${res.status})`);
         }
-        // 更新 UI
-        btn.textContent = `${status ? "解封" : "封禁"}`;
-        const meta = li.querySelector('.meta');
-        meta.textContent = meta.textContent.replace('正常', '封禁中');
-        li.dataset.status = status ? "false" : "true";
-        alert(`${status ? "封禁" : "解封"}${name}成功！`);
+
+        // === UI 同步：切换状态 ===
+        const newStatus = !oldStatus;
+        li.dataset.status = String(newStatus);
+
+        // 状态徽章只改 data-status，CSS 自动换文案与颜色
+        const badge = li.querySelector('.status-badge');
+        if (badge) badge.dataset.status = String(newStatus);
+
+        // 按钮文案与颜色
+        btn.textContent = newStatus ? "封禁" : "解封";
+        btn.classList.toggle('danger', newStatus);  // 正常 -> 可执行“封禁”=> 红
+        btn.classList.toggle('success', !newStatus); // 封禁 -> 可执行“解封”=> 绿
+
+        alert(`${oldStatus ? "封禁" : "解封"} ${name} 成功！`);
     } catch (err) {
-        alert(err.message || `${status ? "封禁" : "解封"}失败！`);
+        alert(err.message || `${oldStatus ? "封禁" : "解封"}失败！`);
     }
 });
 

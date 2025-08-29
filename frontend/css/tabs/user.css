@@ -199,11 +199,100 @@ body {
     color: #111827;
 }
 
+/* 行布局：名称在左，meta 居中，按钮在右 */
+.user-item .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 名称占据左侧空间，把 meta 挤到中间，按钮在最右 */
+.user-item .name {
+    font-weight: 600;
+    color: #111827;
+}
+
+.user-item .name {
+    flex: 1 1 auto;
+}
+
+/* 元信息：更淡的灰、紧凑一些 */
 .user-item .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 13px;
     color: #6b7280;
-    margin-left: auto; /* 让 meta 挤到右侧 */
+    white-space: nowrap;
 }
+
+/* 状态徽章（根据 data-status 自动文案与配色） */
+.status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1.6;
+    border: 1px solid transparent;
+}
+
+/* 正常 */
+.status-badge[data-status="true"] {
+    color: #065f46; /* 深绿字 */
+    background: rgba(16, 185, 129, .10); /* 浅绿底 */
+    border-color: rgba(16, 185, 129, .35);
+}
+
+.status-badge[data-status="true"]::before {
+    content: "正常";
+}
+
+/* 封禁中 */
+.status-badge[data-status="false"] {
+    color: #7f1d1d; /* 深红字 */
+    background: rgba(239, 68, 68, .10); /* 浅红底 */
+    border-color: rgba(239, 68, 68, .35);
+}
+
+.status-badge[data-status="false"]::before {
+    content: "封禁中";
+}
+
+/* 按钮风格：danger=封禁(红)，success=解封(绿) */
+.btn.ban-btn {
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform .02s, background .2s, border-color .2s;
+    white-space: nowrap;
+}
+
+.btn.ban-btn:active {
+    transform: translateY(1px);
+}
+
+.btn.ban-btn.danger {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: #fff;
+}
+
+.btn.ban-btn.danger:hover {
+    background: #dc2626;
+}
+
+.btn.ban-btn.success {
+    background: #10b981;
+    border-color: #10b981;
+    color: #fff;
+}
+
+.btn.ban-btn.success:hover {
+    background: #059669;
+}
+
 
 /* 按钮基础样式 */
 .btn {
