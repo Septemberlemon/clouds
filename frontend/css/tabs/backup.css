@@ -90,6 +90,7 @@
 
 /* 筛选按钮 */
 #tab-backup #download-backup,
+#tab-backup #select-all-backup,
 #tab-backup #filter-backup {
     padding: 8px 14px;
     margin: 6px 0;
@@ -103,11 +104,13 @@
 }
 
 #tab-backup #download-backup:hover,
+#tab-backup #select-all-backup:hover,
 #tab-backup #filter-backup:hover {
     background: #1d4ed8;
 }
 
 #tab-backup #download-backup:active,
+#tab-backup #select-all-backup:active,
 #tab-backup #filter-backup:active {
     transform: translateY(1px);
 }
