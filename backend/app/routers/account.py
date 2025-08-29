@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, Header
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, Header, Query
 from sqlalchemy.orm import Session, joinedload
 from sqlalchemy.dialects.mysql import insert as mysql_insert
 from datetime import date, datetime
@@ -96,7 +96,7 @@ def search_accounts(
             search_id = current_creator.id
     else:
         if current_creator.name == ADMINISTRATOR_NAME:
-            query = db.query(models.Accounts).filter(models.Accounts.name == search_name).first()
+            query = db.query(models.Creators).filter(models.Creators.name == search_name).first()
             if query:
                 search_id = query.id
             else:
