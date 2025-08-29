@@ -23,7 +23,7 @@ function renderUsers(users) {
         <span class="name">${u.name}</span>
         <span class="meta">创建：${u.created_at} · 账户数：${u.num_accounts} · 状态：${u.status ? '正常' : '封禁中'}</span>
         <button class="btn danger ban-btn">
-          ${u.status ? '封禁' : '已封禁'}
+          ${u.status ? '封禁' : '解封'}
         </button>
       </div>
     </li>
@@ -54,12 +54,13 @@ document.getElementById('filtered-users').addEventListener('click', async (e) =>
             throw new Error(err.detail || `${status ? "封禁" : "解封"}失败 (${res.status})`);
         }
         // 更新 UI
-        btn.textContent = `${status ? "已封禁" : "正常"}`;
+        btn.textContent = `${status ? "解封" : "封禁"}`;
         const meta = li.querySelector('.meta');
         meta.textContent = meta.textContent.replace('正常', '封禁中');
         li.dataset.status = status ? "false" : "true";
+        alert(`${status ? "封禁" : "解封"}${name}成功！`);
     } catch (err) {
-        alert(err.message || '封禁失败');
+        alert(err.message || `${status ? "封禁" : "解封"}失败！`);
     }
 });
 
