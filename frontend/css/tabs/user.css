@@ -157,3 +157,109 @@
 body {
     background: #f6f7f9;
 }
+
+/*下面添加用户列表的样式*/
+/* 容器 */
+.user-list {
+    list-style: none;
+    margin: 16px 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+/* 每一行用户卡片 */
+.user-item {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+.user-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
+    border-color: #d1d5db;
+}
+
+/* 行内布局 */
+.user-item .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* 名称与元信息 */
+.user-item .name {
+    font-weight: 600;
+    font-size: 15px;
+    color: #111827;
+}
+
+.user-item .meta {
+    font-size: 13px;
+    color: #6b7280;
+    margin-left: auto; /* 让 meta 挤到右侧 */
+}
+
+/* 按钮基础样式 */
+.btn {
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    color: #111827;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .06s ease;
+}
+
+.btn:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* 危险动作按钮（封禁） */
+.btn.danger {
+    border-color: #fecaca;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.btn.danger:hover {
+    background: #fecaca;
+    border-color: #fca5a5;
+}
+
+/* 禁用状态 */
+.btn:disabled,
+.btn[disabled] {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 面板区域（可选：让左右面板更精致些） */
+.panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+}
+
+/* 响应式优化 */
+@media (max-width: 640px) {
+    .user-item .meta {
+        margin-left: 0;
+        width: 100%;
+        order: 3; /* 小屏把 meta 放到最后一行 */
+    }
+}

@@ -16,35 +16,53 @@ function asBoolOrNull(string) {
 
 // 渲染用户列表
 function renderUsers(users) {
-    listEl.innerHTML = "";
-    if (!Array.isArray(users) || users.length < 1) {
-        const li = document.createElement("li");
-        li.textContent = "没有匹配的用户";
-        listEl.appendChild(li);
-        return;
-    }
-
-    users.forEach((user) => {
-        const li = document.createElement("li");
-        const statusText = user.status ? "正常" : "封禁中";
-        const created = user.created_at;
-        li.innerHTML = `
-         <div class="row">
-            <strong>${user.name}</strong>
-            <span style="font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid ${
-            user.status ? "#10b981" : "#ef4444"
-        };color:${user.status ? "#065f46" : "#7f1d1d"};background:${
-            user.status ? "rgba(16,185,129,.08)" : "rgba(239,68,68,.08)"
-        }">${statusText}</span>
-        </div>
-        <div class="row" style="font-size:13px;color:#4b5563">
-            <span>创建于：${created || "-"}</span>
-            <span>账号数：${user.num_accounts ?? 0}</span>
-        </div>
-        `
-        listEl.appendChild(li);
-    })
+    const ul = document.getElementById('filtered-users');
+    ul.innerHTML = users.map(u => `
+    <li class="user-item" data-name="${u.name}" data-status="${u.status}">
+      <div class="row">
+        <span class="name">${u.name}</span>
+        <span class="meta">创建：${u.created_at} · 账户数：${u.num_accounts} · 状态：${u.status ? '正常' : '封禁中'}</span>
+        <button class="btn danger ban-btn">
+          ${u.status ? '封禁' : '已封禁'}
+        </button>
+      </div>
+    </li>
+  `).join('');
 }
+
+// 事件委托：点击封禁/解封
+document.getElementById('filtered-users').addEventListener('click', async (e) => {
+    const btn = e.target.closest('.ban-btn');
+    if (!btn) return;
+    const li = btn.closest('.user-item');
+    const name = li.dataset.name;
+    if (!name) return;
+    const status = asBoolOrNull(li.dataset.status);
+    if (status === null) return;
+    const token = localStorage.getItem('token');
+    if (!confirm(`确定${status ? "封禁" : "解封"}用户 ${name} ?`)) return;
+
+    try {
+        const res = await fetch(
+            `${API_BASE_URL}/users/${status ? "ban-user" : "unban-user"}?name=${encodeURIComponent(name)}`,
+            {
+                method: 'POST',
+                headers: {'Authorization': `Bearer ${token}`}
+            });
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.detail || `${status ? "封禁" : "解封"}失败 (${res.status})`);
+        }
+        // 更新 UI
+        btn.textContent = `${status ? "已封禁" : "正常"}`;
+        const meta = li.querySelector('.meta');
+        meta.textContent = meta.textContent.replace('正常', '封禁中');
+        li.dataset.status = status ? "false" : "true";
+    } catch (err) {
+        alert(err.message || '封禁失败');
+    }
+});
+
 
 // 筛选用户的函数
 async function searchCreators() {
