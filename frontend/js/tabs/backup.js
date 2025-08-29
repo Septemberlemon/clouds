@@ -43,3 +43,17 @@ async function filterBackups() {
 }
 
 document.getElementById("filter-backup").addEventListener("click", filterBackups);
+
+// 全选按钮的功能
+const selectAllButton = document.getElementById("select-all-backup");
+selectAllButton.addEventListener("click", selectAllBackups);
+
+async function selectAllBackups() {
+    let text = selectAllButton.textContent;
+    let selectAll = text === "全选";
+    const allBackups = document.querySelectorAll("li.account-item");
+    allBackups.forEach(backup => {
+        selectAll ? backup.classList.add("selected") : backup.classList.remove("selected");
+    })
+    selectAllButton.textContent = selectAll ? "全不选" : "全选";
+}
