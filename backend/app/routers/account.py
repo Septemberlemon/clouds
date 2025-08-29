@@ -83,9 +83,9 @@ async def create_new_account(file: UploadFile,
 def search_accounts(
         country: str | None = None,
         phone: str | None = None,
-        date_begin: date | None = None,
-        date_end: date | None = None,
-        search_name: str | None = None,
+        date_begin: Annotated[date | None, Query(alias="date-begin")] = None,
+        date_end: Annotated[date | None, Query(alias="date-end")] = None,
+        search_name: Annotated[str | None, Query(alias="search-name")] = None,
         db: Session = Depends(get_db),
         current_creator: models.Creators = Depends(get_current_creator)):
     search_all = False
