@@ -135,11 +135,3 @@ def upload_anomalous_raw_data(
     db.execute(stmt)
     db.commit()
     return {"message": "upload anomalous raw data successfully"}
-    # new_anomalous_raw_data = models.RawDataAnomalies(
-    #     data=anomalous_raw_data.data,
-    #     status=anomalous_raw_data.status,
-    #     owner_id=current_creator.id,
-    # )
-    # db.add(new_anomalous_raw_data)
-    # db.commit()
-    # return {"message": "upload anomalous raw data successfully"}
