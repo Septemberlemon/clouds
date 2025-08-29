@@ -57,9 +57,12 @@ async def create_new_account(file: UploadFile,
             hash_md5.update(chunk)
         if x_content_md5 != hash_md5.hexdigest():
             raise HTTPException(status_code=400, detail="md5校验失败")
-    with open(f"/data/disk/{file.filename}", "wb") as f:
-        copyfileobj(file.file, f)
     country, phone, password, date = get_info_from_filename(file.filename)
+    path = Path(f"/data/disk/upload/{str(date).replace('-', '.')}/{file.filename}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("wb") as f:
+        copyfileobj(file.file, f)
+
     stmt = mysql_insert(models.Accounts).values(
         country=country,
         phone=phone,
