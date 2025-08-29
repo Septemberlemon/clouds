@@ -1,4 +1,4 @@
-/*备份包界面的布局*/
+/* 备份包界面的布局 */
 #backup-list {
     list-style-type: none;
     padding: 0;
@@ -13,14 +13,24 @@
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;  /* 让卡片看起来可点击 */
 }
 
+/* 鼠标悬停时效果 */
 #backup-list li:hover {
     transform: translateY(-10px); /* 鼠标悬停时轻微上移 */
     box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
 }
 
+/* 选中状态：卡片加背景色和阴影 */
+#backup-list li.selected {
+    background-color: rgba(37, 99, 235, 0.08);  /* 蓝色背景 */
+    box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25); /* 更强的阴影 */
+    border: 2px solid #2563eb;  /* 蓝色边框 */
+}
+
+/* 文字样式（保持原有设计） */
 #backup-list li span {
     display: block;
     margin: 5px 0;

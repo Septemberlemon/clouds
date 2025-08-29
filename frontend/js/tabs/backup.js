@@ -29,7 +29,11 @@ async function filterBackups() {
         data.forEach(
             account => {
                 const li = document.createElement("li");
+                li.classList.add("account-item");
                 li.textContent = `${account.country} ${account.phone} ${account.password} ${account.date} ${account.creator_name}`
+                li.addEventListener("click", () => {
+                    li.classList.toggle("selected");
+                });
                 ul.appendChild(li);
             }
         )
