@@ -123,11 +123,23 @@ def upload_anomalous_raw_data(
         anomalous_raw_data: schemas.UploadAnomalousRawData,
         db: Session = Depends(get_db),
         current_creator: models.Creators = Depends(get_current_creator)):
-    new_anomalous_raw_data = models.RawDataAnomalies(
+    stmt = mysql_insert(models.RawDataAnomalies).values(
         data=anomalous_raw_data.data,
         status=anomalous_raw_data.status,
         owner_id=current_creator.id,
     )
-    db.add(new_anomalous_raw_data)
+    stmt = stmt.on_duplicate_key_update(
+        status=stmt.inserted.status,
+        owner_id=stmt.inserted.owner_id,
+    )
+    db.execute(stmt)
     db.commit()
     return {"message": "upload anomalous raw data successfully"}
+    # new_anomalous_raw_data = models.RawDataAnomalies(
+    #     data=anomalous_raw_data.data,
+    #     status=anomalous_raw_data.status,
+    #     owner_id=current_creator.id,
+    # )
+    # db.add(new_anomalous_raw_data)
+    # db.commit()
+    # return {"message": "upload anomalous raw data successfully"}
