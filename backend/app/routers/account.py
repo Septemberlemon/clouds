@@ -61,6 +61,8 @@ async def create_new_account(file: UploadFile,
             raise HTTPException(status_code=400, detail="md5校验失败")
     country, phone, password, date = get_info_from_filename(file.filename)
     path = Path(f"/data/disk/upload/{str(date).replace('-', '.')}/{current_creator.name}/{file.filename}")
+
+    response_body = {"message": "覆盖成功"} if path.exists() else {"message": "上传成功"}
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("wb") as f:
         copyfileobj(file.file, f)
@@ -80,7 +82,7 @@ async def create_new_account(file: UploadFile,
     )
     db.execute(stmt)
     db.commit()
-    return {"message": "上传成功"}
+    return response_body
 
 
 # 备份包的筛选接口
