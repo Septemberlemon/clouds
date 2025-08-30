@@ -45,3 +45,11 @@ class SearchUserResponse(BaseModel):
 class UploadAnomalousRawData(BaseModel):
     data: str
     status: str
+
+
+class DownloadAccountsRequest(BaseModel):
+    name: str
+    date: date
+    country: str
+    phone: str
+    password: str

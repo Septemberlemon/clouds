@@ -7,6 +7,8 @@ from datetime import date, datetime
 from shutil import copyfileobj
 from typing import Annotated
 import hashlib
+import zipfile
+from fastapi.concurrency import run_in_threadpool
 
 from ..database import get_db
 from .. import models, schemas
@@ -122,3 +124,35 @@ def search_accounts(
         query = query.filter(models.Accounts.date <= date_end)
     accounts = query.all()
     return accounts
+
+
+def compress_files(files, output_path):
+    try:
+        with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED) as zf:
+            for file in files:
+                zf.write(file, arcname=file.name)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error while compressing file, {str(e)}")
+
+
+@router.post("download-backups")
+async def download_accounts(
+        accounts_list: list[schemas.DownloadAccountsRequest],
+        db: Session = Depends(get_db),
+        current_creator: models.Creators = Depends(get_current_creator)):
+    files_to_download = []
+    for account in accounts_list:
+        file_path = Path(f"/data/disk/upload/"
+                         f"{str(account.date).replace('-', '.')}/"
+                         f"{account.name if current_creator.name == ADMINISTRATOR_NAME else current_creator.name}/"
+                         f"{account.country}{account.phone}-{account.password}"
+                         f"-{int(account.date.month)}.{int(account.date.day)}.zip")
+        if file_path.exists():
+            files_to_download.append(file_path)
+        else:
+            raise HTTPException(404, detail="file not found")
+
+    output_path = Path(f"/data/disk/pack/{current_creator.name}-{str(datetime.now()).replace(' ', '-')}-backups.zip")
+    await run_in_threadpool(compress_files, files_to_download, output_path)
+    return {"message": "files successfully compressed",
+            "link": f"http://backend1.yunznkj.com/down/pack/{str(output_path.name)}"}
