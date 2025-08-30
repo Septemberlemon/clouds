@@ -135,7 +135,7 @@ def compress_files(files, output_path):
         raise HTTPException(status_code=500, detail=f"Error while compressing file, {str(e)}")
 
 
-@router.post("download-backups")
+@router.post("/download-backups")
 async def download_accounts(
         accounts_list: list[schemas.DownloadAccountsRequest],
         db: Session = Depends(get_db),
