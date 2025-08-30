@@ -58,7 +58,7 @@ async def create_new_account(file: UploadFile,
         if x_content_md5 != hash_md5.hexdigest():
             raise HTTPException(status_code=400, detail="md5校验失败")
     country, phone, password, date = get_info_from_filename(file.filename)
-    path = Path(f"/data/disk/upload/{str(date).replace('-', '.')}/{file.filename}")
+    path = Path(f"/data/disk/upload/{str(date).replace('-', '.')}/{current_creator.name}/{file.filename}")
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("wb") as f:
         copyfileobj(file.file, f)
