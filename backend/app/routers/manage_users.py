@@ -32,7 +32,7 @@ def create_user(data: schemas.CreateCreator, db: Session = Depends(get_db),
         raise HTTPException(status_code=400, detail="User already exists")
 
 
-@router.post("/search", response_model=list[schemas.SearchUserResponse])
+@router.get("/search", response_model=list[schemas.SearchUserResponse])
 def search_user(
         name: Annotated[str | None, Query(pattern=r"[a-zA-Z0-9]+$")] = None,
         status: Annotated[bool | None, Query()] = None,

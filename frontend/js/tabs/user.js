@@ -100,7 +100,7 @@ async function searchCreators() {
         const response = await fetch(
             url,
             {
-                method: "POST",
+                method: "GET",
                 headers: {
                     ...getAuthHeader(),
                 }
