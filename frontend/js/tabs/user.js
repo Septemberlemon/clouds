@@ -50,7 +50,7 @@ document.getElementById('filtered-users').addEventListener('click', async (e) =>
     try {
         const res = await fetch(
             `${API_BASE_URL}/users/${oldStatus ? "ban-user" : "unban-user"}?name=${encodeURIComponent(name)}`,
-            {method: 'POST', headers: getAuthHeader()} // 复用你的 getAuthHeader
+            {method: 'PATCH', headers: getAuthHeader()} // 复用你的 getAuthHeader
         );
         if (!res.ok) {
             const err = await res.json().catch(() => ({}));

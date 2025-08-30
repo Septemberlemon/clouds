@@ -80,7 +80,7 @@ def search_user(
     ]
 
 
-@router.post("/ban-user")
+@router.patch("/ban-user")
 def ban_user(name: Annotated[str, Query(pattern=r"[a-zA-Z0-9]+$")],
              db: Session = Depends(get_db),
              current_user: models.Creators = Depends(require_root)):
@@ -94,7 +94,7 @@ def ban_user(name: Annotated[str, Query(pattern=r"[a-zA-Z0-9]+$")],
     return {"message": "User has been banned"}
 
 
-@router.post("/unban-user")
+@router.patch("/unban-user")
 def unban_user(name: Annotated[str, Query(pattern=r"[a-zA-Z0-9]+$")],
                db: Session = Depends(get_db),
                current_user: models.Creators = Depends(require_root)):
