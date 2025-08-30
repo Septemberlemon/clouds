@@ -57,3 +57,42 @@ async function selectAllBackups() {
     })
     selectAllButton.textContent = selectAll ? "全不选" : "全选";
 }
+
+// 下载备份包的函数
+const downloadBackupButton = document.getElementById("download-backup");
+downloadBackupButton.addEventListener("click", downloadBackups);
+
+async function downloadBackups() {
+    const allSelectedBackups = document.querySelectorAll("li.account-item.selected");
+    const selectedBackupsData = Array.from(allSelectedBackups).map(li => {
+        const text = li.textContent;
+        const params = text.split(" ");
+        return {
+            name: params[4],
+            date: params[3],
+            country: params[0],
+            phone: params[1],
+            password: params[2],
+        }
+    });
+    const temp = JSON.stringify(selectedBackupsData);
+    const response = await fetch(
+        `${API_BASE_URL}/account/download-backups`,
+        {
+            method: "POST",
+            headers: {
+                ...getAuthHeader(),
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(selectedBackupsData),
+        }
+    );
+    const data = await response.json();
+    // data.link is the link to download
+    const a = document.createElement("a");
+    a.href = data.link;
+    a.download = "";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
