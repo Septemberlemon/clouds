@@ -20,13 +20,13 @@ async function filterRawData() {
         let params = new URLSearchParams();
         const database = document.getElementById("raw-data-database").value;
         const type = document.getElementById("raw-data-type").value;
-        const isUsed = document.getElementById("raw-data-is-used").value;
+        const status = document.getElementById("raw-data-status").value;
         const ownerName = document.getElementById("raw-data-owner-name").value;
         const rawData = document.getElementById("raw-data-data").value;
         if (database) params.append("database_name", database);
         if (rawData) params.append("data", rawData);
         if (type) params.append("dtype", type);
-        if (isUsed) params.append("is_used", isUsed);
+        if (status) params.append("status", status);
         if (ownerName) params.append("owner_name", ownerName);
         let request = `${API_BASE_URL}/raw-data/search?${params.toString()}`;
         if (request.endsWith('?')) request = request.slice(0, -1);
@@ -45,7 +45,7 @@ async function filterRawData() {
             rawData => {
                 const li = document.createElement("li");
                 if (database !== "anomalous")
-                    li.textContent = `${rawData.data} ${rawData.type} ${rawData.owner_id} ${rawData.is_used}`;
+                    li.textContent = `${rawData.data} ${rawData.type} ${rawData.owner_id} ${rawData.status}`;
                 else
                     li.textContent = `${rawData.data} ${rawData.status} ${rawData.owner_id}`;
                 ul.appendChild(li);
