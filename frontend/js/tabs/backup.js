@@ -24,10 +24,14 @@ async function filterBackups() {
             request,
             {headers: getAuthHeader()});
         const data = await response.json();
+        const dataLength = data.length;
+        const numLabel = document.createElement("label");
+        numLabel.textContent = `总数量：${dataLength}`;
         const ul = document.getElementById('backup-list');
+        ul.parentElement.insertBefore(numLabel, ul);
         ul.innerHTML = "";
         data.forEach(
-            account => {
+            (account, i) => {
                 const li = document.createElement("li");
                 li.classList.add("account-item");
                 li.textContent = `${account.country} ${account.phone} ${account.password} ${account.date} ${account.creator_name}`

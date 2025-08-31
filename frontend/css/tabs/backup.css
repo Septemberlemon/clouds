@@ -4,60 +4,94 @@
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* 使用网格布局 */
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr); /* 一行三列 */
+    gap: 8px;
 }
 
+/* 普通行样式 */
 #backup-list li {
-    background: #ffffff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-    cursor: pointer;  /* 让卡片看起来可点击 */
-}
-
-/* 鼠标悬停时效果 */
-#backup-list li:hover {
-    transform: translateY(-10px); /* 鼠标悬停时轻微上移 */
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
-}
-
-/* 选中状态：卡片加背景色和阴影 */
-#backup-list li.selected {
-    background-color: rgba(37, 99, 235, 0.08);  /* 蓝色背景 */
-    box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25); /* 更强的阴影 */
-    border: 2px solid #2563eb;  /* 蓝色边框 */
-}
-
-/* 文字样式（保持原有设计） */
-#backup-list li span {
-    display: block;
-    margin: 5px 0;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    border-radius: 4px;
     font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* 悬停效果（轻微高亮） */
+#backup-list li:hover {
+    background-color: #f9fafb;
+    border-color: #cbd5e1;
+}
+
+/* 选中状态 */
+#backup-list li.selected {
+    background-color: #e0edff; /* 淡蓝背景 */
+    border-color: #2563eb; /* 蓝边框 */
+}
+
+/* 文字样式 */
+#backup-list li span {
+    display: inline;
+    margin-right: 8px;
+    font-size: 13px;
     color: #333;
 }
 
 #backup-list li span.country {
-    font-weight: bold;
-    color: #2c3e50;
+    font-weight: 600;
+    color: #1f2937;
 }
 
 #backup-list li span.phone {
-    color: #2980b9;
+    color: #2563eb;
 }
 
 #backup-list li span.password {
-    color: #e74c3c;
+    color: #dc2626;
 }
 
 #backup-list li span.date {
-    color: #27ae60;
+    color: #16a34a;
 }
 
 #backup-list li span.creator_name {
-    color: #8e44ad;
+    color: #7c3aed;
 }
+
+#backup-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 一行三列 */
+    gap: 8px;
+    counter-reset: row; /* 初始化行号计数器 */
+}
+
+/* 每行第一个 li：增加行号 */
+#backup-list li:nth-child(3n+1) {
+    position: relative;
+    counter-increment: row; /* 行号+1 */
+    padding-left: 50px; /* 给行号留空间 */
+}
+
+#backup-list li:nth-child(3n+1)::before {
+    content: "行 " counter(row);
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
 
 /*下方增添筛选框相关样式*/
 
