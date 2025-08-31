@@ -67,7 +67,7 @@ async def upload_data(data: UploadFile, db: Session = Depends(get_db),
 
 @router.get("/search")
 def search_raw_data(
-        status: str,
+        status: str | None = None,
         database_name: str | None = "normal",
         data: str | None = None,
         dtype: str | None = None,
@@ -100,8 +100,8 @@ def search_raw_data(
             query = query.filter(models.RawData.data == data)
         if dtype:
             query = query.filter(models.RawData.type == dtype)
-
-        query = query.filter(models.RawData.status == status)
+        if status:
+            query = query.filter(models.RawData.status == status)
         accounts = query.all()
         return accounts
     elif database_name == "anomalous":
