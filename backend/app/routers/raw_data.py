@@ -21,7 +21,7 @@ def get_data(dtype: str,
              current_creator: models.Creators = Depends(get_current_creator)):
     results = (db.query(models.RawData)
                .filter(models.RawData.type == dtype,
-                       models.RawData.is_used == False,
+                       models.RawData.status == "未取走",
                        models.RawData.owner_id == current_creator.id)
                .with_for_update()
                .limit(num)
