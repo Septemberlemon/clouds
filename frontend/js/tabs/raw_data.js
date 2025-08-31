@@ -4,6 +4,8 @@ import {getAuthHeader, checkLoginStatus} from "../main.js";
 
 // 清空筛选列表的函数
 function clearRawDataList() {
+    const label = document.querySelector("#filter-raw-data-num");
+    if (label) label.remove()
     const ul = document.getElementById("raw-data-list");
     ul.innerHTML = '';
 }
@@ -32,12 +34,20 @@ async function filterRawData() {
             request,
             {headers: getAuthHeader()});
         const data = await response.json();
-        const ul = document.getElementById('raw-data-list');
         clearRawDataList();
+        const ul = document.getElementById('raw-data-list');
+        const dataLength = data.length;
+        const numLabel = document.createElement("label");
+        numLabel.textContent = `总数量：${dataLength}`;
+        numLabel.setAttribute("id", "filter-raw-data-num");
+        ul.parentElement.insertBefore(numLabel, ul);
         data.forEach(
             rawData => {
                 const li = document.createElement("li");
-                li.textContent = `${rawData.data} ${rawData.type} ${rawData.owner_id} ${rawData.is_used}`;
+                if (database !== "anomalous")
+                    li.textContent = `${rawData.data} ${rawData.type} ${rawData.owner_id} ${rawData.is_used}`;
+                else
+                    li.textContent = `${rawData.data} ${rawData.status} ${rawData.owner_id}`;
                 ul.appendChild(li);
             }
         )

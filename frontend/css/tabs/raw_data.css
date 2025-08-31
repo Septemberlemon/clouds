@@ -1,52 +1,86 @@
-/*余料库筛选列表的卡片样式*/
+/* 余料库列表：三列行布局 */
 #raw-data-list {
-    list-style-type: none;
+    list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* 使用网格布局 */
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr); /* 一行三列 */
+    gap: 8px;
+    counter-reset: row; /* 初始化行号计数器 */
 }
 
+/* 普通行样式 */
 #raw-data-list li {
-    background: #ffffff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-#raw-data-list li:hover {
-    transform: translateY(-10px); /* 鼠标悬停时轻微上移 */
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
-}
-
-#raw-data-list li span {
-    display: block;
-    margin: 5px 0;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    border-radius: 4px;
     font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative; /* 让伪元素能定位 */
+}
+
+/* 悬停效果 */
+#raw-data-list li:hover {
+    background-color: #f9fafb;
+    border-color: #cbd5e1;
+}
+
+/* 选中状态 */
+#raw-data-list li.selected {
+    background-color: #e0edff; /* 淡蓝背景 */
+    border-color: #2563eb; /* 蓝边框 */
+}
+
+/* 行号：每行第一个 li */
+#raw-data-list li:nth-child(3n+1) {
+    counter-increment: row; /* 行号+1 */
+    padding-left: 50px; /* 给行号留空间 */
+}
+
+#raw-data-list li:nth-child(3n+1)::before {
+    content: "行 " counter(row);
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* 各字段样式 */
+#raw-data-list li span {
+    display: inline;
+    margin-right: 8px;
+    font-size: 13px;
     color: #333;
 }
 
 #raw-data-list li span.country {
-    font-weight: bold;
-    color: #2c3e50;
+    font-weight: 600;
+    color: #1f2937;
 }
 
 #raw-data-list li span.phone {
-    color: #2980b9;
+    color: #2563eb;
 }
 
 #raw-data-list li span.password {
-    color: #e74c3c;
+    color: #dc2626;
 }
 
 #raw-data-list li span.date {
-    color: #27ae60;
+    color: #16a34a;
 }
 
 #raw-data-list li span.creator_name {
-    color: #8e44ad;
+    color: #7c3aed;
 }
 
 
@@ -136,7 +170,7 @@
     align-items: center;
 }
 
-.uploader h3{
+.uploader h3 {
     width: 100%;
 }
 
