@@ -57,6 +57,7 @@ async def create_new_account(file: UploadFile,
         hash_md5 = hashlib.md5()
         while chunk := await file.read(4096):
             hash_md5.update(chunk)
+        await file.seek(0)
         if x_content_md5 != hash_md5.hexdigest():
             raise HTTPException(status_code=400, detail="md5校验失败")
     country, phone, password, date = get_info_from_filename(file.filename)
