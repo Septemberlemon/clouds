@@ -24,9 +24,12 @@ async function filterBackups() {
             request,
             {headers: getAuthHeader()});
         const data = await response.json();
+        const label = document.querySelector("#filter-backups-num");
+        if (label) label.remove()
         const dataLength = data.length;
         const numLabel = document.createElement("label");
         numLabel.textContent = `总数量：${dataLength}`;
+        numLabel.setAttribute("id", "filter-backups-num")
         const ul = document.getElementById('backup-list');
         ul.parentElement.insertBefore(numLabel, ul);
         ul.innerHTML = "";
