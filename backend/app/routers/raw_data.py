@@ -27,7 +27,7 @@ def get_data(dtype: str,
                .limit(num)
                .all())
     for result in results:
-        result.is_used = True
+        result.status = "已取走"
     db.commit()
     return results
 
