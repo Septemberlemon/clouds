@@ -65,41 +65,73 @@ async def upload_data(data: UploadFile, db: Session = Depends(get_db),
 
 @router.get("/search")
 def search_raw_data(
+        database_name: str | None = "normal",
         data: str | None = None,
         dtype: str | None = None,
         is_used: bool | None = None,
         owner_name: str | None = None,
         db: Session = Depends(get_db),
         current_creator: models.Creators = Depends(get_current_creator)):
-    search_all = False
-    if owner_name is None:
-        if current_creator.name == ADMINISTRATOR_NAME:
-            search_all = True
-        else:
-            owner_id = current_creator.id
-    else:
-        if current_creator.name == ADMINISTRATOR_NAME:
-            query = db.query(models.Creators).filter(models.Creators.name == owner_name).first()
-            if query:
-                owner_id = query.id
-            else:
-                return []
-        else:
-            if owner_name != current_creator.name:
-                raise HTTPException(status_code=403, detail="无法查询他人数据")
+    if database_name == "normal":
+        search_all = False
+        if owner_name is None:
+            if current_creator.name == ADMINISTRATOR_NAME:
+                search_all = True
             else:
                 owner_id = current_creator.id
-    query = db.query(models.RawData)
-    if not search_all:
-        query = query.filter(models.RawData.owner_id == owner_id)
-    if data:
-        query = query.filter(models.RawData.data == data)
-    if dtype:
-        query = query.filter(models.RawData.type == dtype)
-    if is_used is not None:
-        query = query.filter(models.RawData.is_used == is_used)
-    accounts = query.all()
-    return accounts
+        else:
+            if current_creator.name == ADMINISTRATOR_NAME:
+                query = db.query(models.Creators).filter(models.Creators.name == owner_name).first()
+                if query:
+                    owner_id = query.id
+                else:
+                    return []
+            else:
+                if owner_name != current_creator.name:
+                    raise HTTPException(status_code=403, detail="无法查询他人数据")
+                else:
+                    owner_id = current_creator.id
+        query = db.query(models.RawData)
+        if not search_all:
+            query = query.filter(models.RawData.owner_id == owner_id)
+        if data:
+            query = query.filter(models.RawData.data == data)
+        if dtype:
+            query = query.filter(models.RawData.type == dtype)
+        if is_used is not None:
+            query = query.filter(models.RawData.is_used == is_used)
+        accounts = query.all()
+        return accounts
+    elif database_name == "anomalous":
+        search_all = False
+        if owner_name is None:
+            if current_creator.name == ADMINISTRATOR_NAME:
+                search_all = True
+            else:
+                owner_id = current_creator.id
+        else:
+            if current_creator.name == ADMINISTRATOR_NAME:
+                query = db.query(models.Creators).filter(models.Creators.name == owner_name).first()
+                if query:
+                    owner_id = query.id
+                else:
+                    return []
+            else:
+                if owner_name != current_creator.name:
+                    raise HTTPException(status_code=403, detail="无法查询他人数据")
+                else:
+                    owner_id = current_creator.id
+        query = db.query(models.RawDataAnomalies)
+        if not search_all:
+            query = query.filter(models.RawDataAnomalies.owner_id == owner_id)
+        if data:
+            query = query.filter(models.RawDataAnomalies.data == data)
+        if dtype:
+            query = query.filter(models.RawDataAnomalies.status == dtype)
+        accounts = query.all()
+        return accounts
+    else:
+        raise HTTPException(status_code=404, detail="database not found")
 
 
 @router.post("/reset-usage")
