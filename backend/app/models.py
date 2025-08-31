@@ -38,8 +38,8 @@ class RawData(Base):
     id = Column(Integer, primary_key=True)
     data = Column(String(255), nullable=False, unique=True)
     type = Column(String(20), nullable=False)
-    is_used = Column(Boolean, nullable=False)
     owner_id = Column(Integer, nullable=False)
+    status = Column(String(20), nullable=False)
 
 
 class RawDataAnomalies(Base):
