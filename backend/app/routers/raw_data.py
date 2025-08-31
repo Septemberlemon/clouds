@@ -127,7 +127,10 @@ def search_raw_data(
         if data:
             query = query.filter(models.RawDataAnomalies.data == data)
         if dtype:
-            query = query.filter(models.RawDataAnomalies.status == dtype)
+            if dtype == "double":
+                query = query.filter(models.RawDataAnomalies.status == "二次")
+            elif dtype == "timeout":
+                query = query.filter(models.RawDataAnomalies.status == "接码超时")
         accounts = query.all()
         return accounts
     else:
