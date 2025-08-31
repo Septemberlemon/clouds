@@ -29,6 +29,8 @@ def get_data(dtype: str,
     for result in results:
         result.status = "已取走"
     db.commit()
+    if not results:
+        return {"message": "无剩余可取余料"}
     return results
 
 
