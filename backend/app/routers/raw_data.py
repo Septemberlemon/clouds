@@ -47,8 +47,8 @@ async def upload_data(data: UploadFile, db: Session = Depends(get_db),
             data_to_insert.append({
                 "data": line,
                 "type": type,
-                "is_used": False,
                 "owner_id": current_creator.id,
+                "status": "未取走"
             })
 
     if not data_to_insert:
