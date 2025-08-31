@@ -16,10 +16,12 @@ async function filterRawData() {
     if (!checkLoginStatus()) return;
     try {
         let params = new URLSearchParams();
+        const database = document.getElementById("raw-data-database").value;
         const type = document.getElementById("raw-data-type").value;
         const isUsed = document.getElementById("raw-data-is-used").value;
         const ownerName = document.getElementById("raw-data-owner-name").value;
         const rawData = document.getElementById("raw-data-data").value;
+        if (database) params.append("database_name", database);
         if (rawData) params.append("data", rawData);
         if (type) params.append("dtype", type);
         if (isUsed) params.append("is_used", isUsed);
