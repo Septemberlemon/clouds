@@ -139,8 +139,9 @@ def search_raw_data(
         raise HTTPException(status_code=404, detail="database not found")
 
 
-@router.post("/reset-usage")
-def reset_raw_data_usage(
+@router.patch("/reset-status")
+def reset_raw_data_status(
+        new_status: Annotated[str, Body(pattern=r"^(未取走|已取走|注册成功|接码超时|二次号码|高额短信费)$")],
         raw_data: Annotated[str, Body()],
         db: Session = Depends(get_db),
         current_creator: models.Creators = Depends(get_current_creator)):
@@ -150,9 +151,11 @@ def reset_raw_data_usage(
     if raw_data_to_be_refresh.owner_id != current_creator.id:
         if current_creator.name != ADMINISTRATOR_NAME:
             raise HTTPException(400, "无权更改他人余料信息")
-    raw_data_to_be_refresh.is_used = False
+    if raw_data_to_be_refresh.status == new_status:
+        return {"message": f"此余料数据备注已经是{new_status}"}
+    raw_data_to_be_refresh.status = new_status
     db.commit()
-    return {"message": "Data refreshed"}
+    return {"message": "余料备注刷新成功"}
 
 
 @router.post("/upload-anomalous-raw-data")
