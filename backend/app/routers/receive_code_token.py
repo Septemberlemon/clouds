@@ -12,10 +12,19 @@ router = APIRouter(
 
 
 @router.post("upload-token")
-def upload_token(token: str,
-                 db: Session = Depends(get_db),
-                 current_user: models.Creators = Depends(get_current_creator)):
-    pass
+def upload_token(
+        token: str,
+        db: Session = Depends(get_db),
+        current_user: models.Creators = Depends(get_current_creator)):
+    query = db.query(models.ReceiveCodeTokens).filter(models.ReceiveCodeTokens.id == current_user.id,
+                                                      models.ReceiveCodeTokens.token == token)
+    if query.count() == 0:
+        new_token = models.ReceiveCodeTokens(id=current_user.id, token=token)
+        db.add(new_token)
+        db.commit()
+        db.refresh(new_token)
+    else:
+        raise HTTPException(400, detail="Token already exists")
 
 
 @router.get("get-token")
