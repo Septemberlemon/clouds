@@ -156,22 +156,3 @@ def reset_raw_data_status(
     raw_data_to_be_refresh.status = new_status
     db.commit()
     return {"message": "余料备注刷新成功"}
-
-
-@router.post("/upload-anomalous-raw-data")
-def upload_anomalous_raw_data(
-        anomalous_raw_data: schemas.UploadAnomalousRawData,
-        db: Session = Depends(get_db),
-        current_creator: models.Creators = Depends(get_current_creator)):
-    stmt = mysql_insert(models.RawDataAnomalies).values(
-        data=anomalous_raw_data.data,
-        status=anomalous_raw_data.status,
-        owner_id=current_creator.id,
-    )
-    stmt = stmt.on_duplicate_key_update(
-        status=stmt.inserted.status,
-        owner_id=stmt.inserted.owner_id,
-    )
-    db.execute(stmt)
-    db.commit()
-    return {"message": "upload anomalous raw data successfully"}
