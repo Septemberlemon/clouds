@@ -42,14 +42,6 @@ class RawData(Base):
     status = Column(String(20), nullable=False)
 
 
-class RawDataAnomalies(Base):
-    __tablename__ = "raw_data_anomalies"
-    id = Column(Integer, primary_key=True)
-    data = Column(String(255), nullable=False, unique=True)
-    status = Column(String(10), nullable=False)
-    owner_id = Column(Integer, nullable=False)
-
-
 class ReceiveCodeTokens(Base):
     __tablename__ = "receive_code_tokens"
     id = Column(Integer, primary_key=True)
