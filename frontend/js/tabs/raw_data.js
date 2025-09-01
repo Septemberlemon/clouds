@@ -133,3 +133,34 @@ async function uploadFile() {
 }
 
 uploadBtn.addEventListener("click", uploadFile);
+
+const downloadBtn = document.getElementById("download-raw-data")
+
+async function downloadRawData() {
+    const allRawData = document.querySelectorAll("#raw-data-list li")
+    const textList = Array.from(allRawData).map(li => li.textContent.split(' ')[0].trim());
+    if (textList.length < 1) {
+        alert("列表为空");
+        return;
+    }
+    const finalText = textList.join("\n");
+    const blob = new Blob([finalText], {type: 'text/plain;charset=utf-8'});
+    const fileName = document.getElementById("raw-data-status").value + new Date().toLocaleString().replaceAll(/[:/]/g, "-") + ".txt";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+}
+
+downloadBtn.addEventListener("click", downloadRawData)
+
+const resetRawDataStatusBtn = document.getElementById("reset-raw-data-status");
+
+async function resetRawDataStatus() {
+
+}
+
+resetRawDataStatusBtn.addEventListener("click", resetRawDataStatus);
