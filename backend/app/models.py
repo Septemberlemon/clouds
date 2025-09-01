@@ -48,3 +48,9 @@ class RawDataAnomalies(Base):
     data = Column(String(255), nullable=False, unique=True)
     status = Column(String(10), nullable=False)
     owner_id = Column(Integer, nullable=False)
+
+
+class ReceiveCodeTokens(Base):
+    __tablename__ = "receive_code_tokens"
+    id = Column(Integer, primary_key=True)
+    token = Column(String(255), nullable=False)
