@@ -18,12 +18,10 @@ async function filterRawData() {
     if (!checkLoginStatus()) return;
     try {
         let params = new URLSearchParams();
-        const database = document.getElementById("raw-data-database").value;
         const type = document.getElementById("raw-data-type").value;
         const status = document.getElementById("raw-data-status").value;
         const ownerName = document.getElementById("raw-data-owner-name").value;
         const rawData = document.getElementById("raw-data-data").value;
-        if (database) params.append("database_name", database);
         if (rawData) params.append("data", rawData);
         if (type) params.append("dtype", type);
         if (status) params.append("status", status);
@@ -44,10 +42,7 @@ async function filterRawData() {
         data.forEach(
             rawData => {
                 const li = document.createElement("li");
-                if (database !== "anomalous")
-                    li.textContent = `${rawData.data} ${rawData.type} ${rawData.owner_id} ${rawData.status}`;
-                else
-                    li.textContent = `${rawData.data} ${rawData.status} ${rawData.owner_id}`;
+                li.textContent = `${rawData.data} ${rawData.status} ${rawData.owner_id}`;
                 ul.appendChild(li);
             }
         )
