@@ -152,7 +152,7 @@ def reset_raw_data_status(
         if current_creator.name != ADMINISTRATOR_NAME:
             raise HTTPException(400, "无权更改他人余料信息")
     if raw_data_to_be_refresh.status == new_status:
-        return {"message": f"此余料数据备注已经是{new_status}"}
+        return {"message": "余料备注刷新成功"}
     raw_data_to_be_refresh.status = new_status
     db.commit()
     return {"message": "余料备注刷新成功"}
