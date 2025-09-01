@@ -22,7 +22,11 @@ def upload_token(token: str,
 def get_token(
         db: Session = Depends(get_db),
         current_user: models.Creators = Depends(get_current_creator)):
-    pass
+    query = db.query(models.ReceiveCodeTokens).filter(models.ReceiveCodeTokens.id == current_user.id)
+    tokens = query.all()
+    if not tokens:
+        raise HTTPException(404, detail="Token not found")
+    return tokens
 
 
 @router.get("search-token")
@@ -30,4 +34,16 @@ def search_token(
         username: str | None = None,
         db: Session = Depends(get_db),
         current_user: models.Creators = Depends(require_root)):
-    pass
+    if username is None:
+        query = db.query(models.ReceiveCodeTokens)
+    else:
+        query = db.query(models.Creators).filter(models.Creators.name == username)
+        if query:
+            search_id = query.first().id
+        else:
+            raise HTTPException(404, detail="User not found")
+        query = db.query(models.ReceiveCodeTokens).filter(models.ReceiveCodeTokens.id == search_id)
+    tokens = query.all()
+    if not tokens:
+        raise HTTPException(404, detail="Token not found")
+    return tokens
