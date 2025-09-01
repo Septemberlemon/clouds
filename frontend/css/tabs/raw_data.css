@@ -140,6 +140,8 @@
     border-radius: 4px;
 }
 
+#download-raw-data,
+#reset-raw-data-status,
 #filter-raw-data {
     height: 38px;
     width: 100%;
@@ -153,6 +155,8 @@
     transition: background 0.2s;
 }
 
+#download-raw-data:hover,
+#reset-raw-data-status:hover,
 #filter-raw-data:hover {
     background-color: #357abd;
 }
