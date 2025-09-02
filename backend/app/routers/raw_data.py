@@ -62,7 +62,7 @@ async def upload_data(data: UploadFile, db: Session = Depends(get_db),
         db.rollback()
         raise HTTPException(status_code=500, detail=str(e))
 
-    return {"message": "Data uploaded"}
+    return {"message": "余料上传成功！"}
 
 
 @router.get("/search")
