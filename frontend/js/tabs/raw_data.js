@@ -171,7 +171,7 @@ async function resetRawDataStatus() {
     const response = await fetch(
         request,
         {
-            method: "POST",
+            method: "PATCH",
             headers: {
                 ...getAuthHeader(),
                 "Content-Type": "application/json",

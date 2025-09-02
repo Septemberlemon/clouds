@@ -122,7 +122,7 @@ def reset_raw_data_status(
     return {"message": "余料备注刷新成功"}
 
 
-@router.post("/reset-status-batch")
+@router.patch("/reset-status-batch")
 def reset_raw_data_status_batch(
         datas: list[schemas.ChangeRawDataStatus],
         db: Session = Depends(get_db),
