@@ -133,7 +133,7 @@ const downloadBtn = document.getElementById("download-raw-data")
 
 async function downloadRawData() {
     const allRawData = document.querySelectorAll("#raw-data-list li")
-    const textList = Array.from(allRawData).map(li => li.textContent.split(' ')[0].trim());
+    const textList = Array.from(allRawData).map(li => li.textContent.split(' ').slice(0, -2).join(' '));
     if (textList.length < 1) {
         alert("列表为空！");
         return;
