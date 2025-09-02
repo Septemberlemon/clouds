@@ -155,6 +155,8 @@ downloadBtn.addEventListener("click", downloadRawData)
 const resetRawDataStatusBtn = document.getElementById("reset-raw-data-status");
 
 async function resetRawDataStatus() {
+    // if (!confirm(`确定${oldStatus ? "封禁" : "解封"}用户 ${name} ?`)) return;
+    if (!confirm(`确定重置当前界面所有余料为未使用？`)) return;
     const allRawData = document.querySelectorAll("#raw-data-list li");
     const textList = Array.from(allRawData)
         .map(li => {
