@@ -180,6 +180,8 @@ async function resetRawDataStatus() {
         }
     );
     const data = await response.json();
+    if (data.message === "余料备注刷新成功") alert("余料备注刷新成功");
+    clearRawDataList();
 }
 
 resetRawDataStatusBtn.addEventListener("click", resetRawDataStatus);
