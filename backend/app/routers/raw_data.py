@@ -106,18 +106,36 @@ def search_raw_data(
 
 @router.patch("/reset-status")
 def reset_raw_data_status(
-        new_status: Annotated[str, Body(pattern=r"^(未取走|已取走|注册成功|接码超时|二次号码|高额短信费)$")],
-        raw_data: Annotated[str, Body()],
+        data: schemas.ChangeRawDataStatus,
         db: Session = Depends(get_db),
         current_creator: models.Creators = Depends(get_current_creator)):
-    raw_data_to_be_refresh = db.query(models.RawData).filter(models.RawData.data == raw_data).first()
+    raw_data_to_be_refresh = db.query(models.RawData).filter(models.RawData.data == data.raw_data).first()
     if not raw_data_to_be_refresh:
         raise HTTPException(404, "raw data not found")
     if raw_data_to_be_refresh.owner_id != current_creator.id:
         if current_creator.name != ADMINISTRATOR_NAME:
             raise HTTPException(400, "无权更改他人余料信息")
-    if raw_data_to_be_refresh.status == new_status:
+    if raw_data_to_be_refresh.status == data.new_status:
         return {"message": "余料备注刷新成功"}
-    raw_data_to_be_refresh.status = new_status
+    raw_data_to_be_refresh.status = data.new_status
+    db.commit()
+    return {"message": "余料备注刷新成功"}
+
+
+@router.patch("reset-status-batch")
+def reset_raw_data_status_batch(
+        datas: list[schemas.ChangeRawDataStatus],
+        db: Session = Depends(get_db),
+        current_creator: models.Creators = Depends(get_current_creator)):
+    for data in datas:
+        raw_data_to_be_refresh = db.query(models.RawData).filter(models.RawData.data == data.raw_data).first()
+        if not raw_data_to_be_refresh:
+            raise HTTPException(404, "raw data not found")
+        if raw_data_to_be_refresh.owner_id != current_creator.id:
+            if current_creator.name != ADMINISTRATOR_NAME:
+                raise HTTPException(400, "无权更改他人余料信息")
+        if raw_data_to_be_refresh.status == data.new_status:
+            continue
+        raw_data_to_be_refresh.status = data.new_status
     db.commit()
     return {"message": "余料备注刷新成功"}
