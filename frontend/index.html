@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./css/tabs/backup.css">
     <link rel="stylesheet" href="./css/tabs/raw_data.css">
     <link rel="stylesheet" href="./css/tabs/stats.css">
+    <link rel="stylesheet" href="./css/tabs/receive_code_token.css">
 </head>
 <body>
 <nav>
@@ -149,6 +150,18 @@
 
     <section id="tab-receive-code-token" class="tab" style="display:none">
         <h2>接码token</h2>
+        <div class="receive-code-token-toolbar">
+            <div class="filter-receive-code-token-div">
+                <input id="user-name" placeholder="请输入用户名">
+                <button id="search-receive-code-token">搜索接码token</button>
+            </div>
+            <div class="upload-receive-code-token-div">
+                <input id="new-receive-code-token" placeholder="请输入要增加的接码token">
+                <input id="new-receive-code-token-owner" placeholder="请输入要将此token加入到谁名下">
+                <button id="upload-receive-code-token">上传接码token</button>
+            </div>
+        </div>
+        <ul id="receive-code-token-list"></ul>
     </section>
 </main>
 <script src="./js/main.js" type="module"></script>
@@ -156,5 +169,6 @@
 <script src="./js/tabs/backup.js" type="module"></script>
 <script src="./js/tabs/raw_data.js" type="module"></script>
 <script src="./js/tabs/stats.js" type="module"></script>
+<script src="./js/tabs/receive_code_token.js" type="module"></script>
 </body>
 </html>
