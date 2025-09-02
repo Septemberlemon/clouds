@@ -53,7 +53,7 @@ async function filterRawData() {
 }
 
 // 将筛选余料库的函数挂到按钮上
-document.getElementById("filter-raw-data").addEventListener("click", filterRawData)
+document.getElementById("filter-raw-data").addEventListener("click", filterRawData);
 
 
 /** ========= 上传：fetch 版本 ========= */
@@ -135,7 +135,7 @@ async function downloadRawData() {
     const allRawData = document.querySelectorAll("#raw-data-list li")
     const textList = Array.from(allRawData).map(li => li.textContent.split(' ')[0].trim());
     if (textList.length < 1) {
-        alert("列表为空");
+        alert("列表为空！");
         return;
     }
     const finalText = textList.join("\n");
@@ -155,7 +155,31 @@ downloadBtn.addEventListener("click", downloadRawData)
 const resetRawDataStatusBtn = document.getElementById("reset-raw-data-status");
 
 async function resetRawDataStatus() {
-
+    const allRawData = document.querySelectorAll("#raw-data-list li");
+    const textList = Array.from(allRawData)
+        .map(li => {
+            return {
+                raw_data: li.textContent.split(' ').slice(0, -2).join(' '),
+                new_status: "未取走"
+            }
+        });
+    if (textList.length < 1) {
+        alert("列表为空！");
+        return;
+    }
+    const request = `${API_BASE_URL}/raw-data/reset-status-batch`;
+    const response = await fetch(
+        request,
+        {
+            method: "POST",
+            headers: {
+                ...getAuthHeader(),
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(textList),
+        }
+    );
+    const data = await response.json();
 }
 
 resetRawDataStatusBtn.addEventListener("click", resetRawDataStatus);
