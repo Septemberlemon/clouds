@@ -1,58 +1,75 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy.orm import Session
+from typing import Annotated, List
 
 from ..database import get_db
 from ..utils.auth import get_current_creator, require_root
 from .. import schemas, models
+from ..config.auth_config import *
 
 
 router = APIRouter(
-    prefix="/receive_code_token"
+    prefix="/receive-code-token"
 )
 
 
-@router.post("upload-token")
+@router.post("/upload-token")
 def upload_token(
-        token: str,
+        token: Annotated[str, Body()],
+        username: Annotated[str | None, Body()] = None,
         db: Session = Depends(get_db),
         current_user: models.Creators = Depends(get_current_creator)):
-    query = db.query(models.ReceiveCodeTokens).filter(models.ReceiveCodeTokens.id == current_user.id,
+    if username is None:
+        username = current_user.name
+    if username != current_user.name:
+        if current_user.name != ADMINISTRATOR_NAME:
+            return {"message", "无法增加他人接码token!"}
+        else:
+            search_creator = db.query(models.Creators).filter(models.Creators.name == username).first()
+            if not search_creator:
+                return {"message": "用户不存在！"}
+            search_id = search_creator.id
+    else:
+        user_id = current_user.id
+
+    query = db.query(models.ReceiveCodeTokens).filter(models.ReceiveCodeTokens.owner_id == user_id,
                                                       models.ReceiveCodeTokens.token == token)
     if query.count() == 0:
-        new_token = models.ReceiveCodeTokens(id=current_user.id, token=token)
+        new_token = models.ReceiveCodeTokens(token=token, owner_id=user_id)
         db.add(new_token)
         db.commit()
         db.refresh(new_token)
+        return {"message": "接码token增加成功！"}
     else:
-        raise HTTPException(400, detail="Token already exists")
+        return {"message": "此token已经存在！"}
 
 
-@router.get("get-token")
-def get_token(
-        db: Session = Depends(get_db),
-        current_user: models.Creators = Depends(get_current_creator)):
-    query = db.query(models.ReceiveCodeTokens).filter(models.ReceiveCodeTokens.id == current_user.id)
-    tokens = query.all()
-    if not tokens:
-        raise HTTPException(404, detail="Token not found")
-    return tokens
-
-
-@router.get("search-token")
+@router.get("/search-token")
 def search_token(
         username: str | None = None,
         db: Session = Depends(get_db),
-        current_user: models.Creators = Depends(require_root)):
+        current_user: models.Creators = Depends(get_current_creator)):
+    search_all = False
     if username is None:
-        query = db.query(models.ReceiveCodeTokens)
-    else:
-        query = db.query(models.Creators).filter(models.Creators.name == username)
-        if query:
-            search_id = query.first().id
+        if current_user.name == ADMINISTRATOR_NAME:
+            search_all = True
         else:
-            raise HTTPException(404, detail="User not found")
-        query = db.query(models.ReceiveCodeTokens).filter(models.ReceiveCodeTokens.id == search_id)
-    tokens = query.all()
-    if not tokens:
-        raise HTTPException(404, detail="Token not found")
-    return tokens
+            search_id = current_user.id
+    else:
+        if username != current_user.name:
+            if current_user.name != ADMINISTRATOR_NAME:
+                raise HTTPException(400, detail="无法查看他人接码token")
+            else:
+                search_creator = db.query(models.Creators).filter(models.Creators.name == username).first()
+                if not search_creator:
+                    return {"message": "用户不存在！"}
+                search_id = search_creator.id
+        else:
+            search_id = current_user.id
+    query = db.query(models.ReceiveCodeTokens)
+    if not search_all:
+        query = query.filter(models.ReceiveCodeTokens.owner_id == search_id)
+    all_tokens = query.all()
+    if all_tokens.count == 0:
+        return []
+    return all_tokens
