@@ -1,0 +1,61 @@
+import {API_BASE_URL} from "../config.js";
+import {getAuthHeader, checkLoginStatus} from "../main.js";
+
+
+const searchReceiveCodeTokenBtn = document.getElementById("search-receive-code-token");
+const addReceiveCodeTokenBtn = document.getElementById("upload-receive-code-token");
+
+async function searchReceiveCodeToken() {
+    if (!checkLoginStatus()) return;
+    const username = document.getElementById("user-name").value;
+    let request = `${API_BASE_URL}/receive-code-token/search-token`
+    if (username)
+        request += `?username=${username}`
+    const response = await fetch(
+        request,
+        {
+            method: "GET",
+            headers: {
+                ...getAuthHeader(),
+            }
+        }
+    );
+    const data = await response.json();
+    const ul = document.getElementById("receive-code-token-list")
+    data.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item.token + " " + username;
+        ul.appendChild(li);
+    })
+}
+
+searchReceiveCodeTokenBtn.addEventListener("click", searchReceiveCodeToken);
+
+
+async function addReceiveCodeToken() {
+    if (!checkLoginStatus()) return;
+    const receiveCodeToken = document.getElementById("new-receive-code-token").value;
+    if (!receiveCodeToken) {
+        alert("请输入有效的接码token");
+        return;
+    }
+    const username = document.getElementById("new-receive-code-token-owner").value;
+    let request = `${API_BASE_URL}/receive-code-token/upload-token`
+    let body = {"token": receiveCodeToken};
+    if (username) body["username"] = username;
+    const response = await fetch(
+        request,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                ...getAuthHeader(),
+            },
+            body: JSON.stringify(body),
+        }
+    );
+    const data = await response.json();
+    alert(data.message);
+}
+
+addReceiveCodeTokenBtn.addEventListener("click", addReceiveCodeToken);
