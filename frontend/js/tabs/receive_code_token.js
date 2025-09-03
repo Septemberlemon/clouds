@@ -23,6 +23,11 @@ async function searchReceiveCodeToken() {
     const data = await response.json();
     const ul = document.getElementById("receive-code-token-list")
     ul.innerHTML = "";
+    clearReceiveCodeTokenList();
+    const numLabel = document.createElement("label");
+    numLabel.textContent = `总数量：${data.length}`;
+    numLabel.id = "receive-code-token-num"
+    ul.parentElement.insertBefore(numLabel, ul);
     data.forEach((item) => {
         const li = document.createElement("li");
         li.textContent = item.token + "          " + item.owner_name;
@@ -64,7 +69,12 @@ addReceiveCodeTokenBtn.addEventListener("click", addReceiveCodeToken);
 
 
 const clearBtn = document.getElementById("clear-receive-code-token-list");
-clearBtn.addEventListener("click", () => {
+
+function clearReceiveCodeTokenList() {
     const ul = document.getElementById("receive-code-token-list");
     ul.innerHTML = "";
-})
+    const numLabel = document.getElementById("receive-code-token-num");
+    if (numLabel) numLabel.remove();
+}
+
+clearBtn.addEventListener("click", clearReceiveCodeTokenList);
