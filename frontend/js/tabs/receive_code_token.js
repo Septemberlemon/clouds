@@ -22,9 +22,11 @@ async function searchReceiveCodeToken() {
     );
     const data = await response.json();
     const ul = document.getElementById("receive-code-token-list")
+    ul.innerHTML = "";
     data.forEach((item) => {
         const li = document.createElement("li");
-        li.textContent = item.token + " " + username;
+        li.textContent = item.token + "          " + item.owner_name;
+        li.style.whiteSpace = "pre";
         ul.appendChild(li);
     })
 }
