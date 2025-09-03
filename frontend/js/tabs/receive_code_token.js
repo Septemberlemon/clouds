@@ -78,3 +78,17 @@ function clearReceiveCodeTokenList() {
 }
 
 clearBtn.addEventListener("click", clearReceiveCodeTokenList);
+
+const selectAllReceiveCodeTokenBtn = document.getElementById("select-all-receive-code-token");
+
+function selectAllReceiveCodeToken() {
+    let text = selectAllReceiveCodeTokenBtn.textContent;
+    const selectAll = text === "全选";
+    const allReceiveCodeTokens = document.querySelectorAll("#receive-code-token-list li");
+    allReceiveCodeTokens.forEach((item) => {
+        selectAll ? item.classList.add("selected") : item.classList.remove("selected");
+    })
+    selectAllReceiveCodeTokenBtn.textContent = selectAll ? "全不选" : "全选";
+}
+
+selectAllReceiveCodeTokenBtn.addEventListener("click", selectAllReceiveCodeToken);

@@ -153,3 +153,8 @@
     background-color: #aaa;
     cursor: not-allowed;
 }
+
+#receive-code-token-list li.selected {
+    background-color: #e0edff; /* 淡蓝背景 */
+    border-color: #2563eb; /* 蓝边框 */
+}
