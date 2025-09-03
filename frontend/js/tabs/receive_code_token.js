@@ -32,6 +32,9 @@ async function searchReceiveCodeToken() {
         const li = document.createElement("li");
         li.textContent = item.token + "          " + item.owner_name;
         li.style.whiteSpace = "pre";
+        li.addEventListener("click", () => {
+            li.classList.toggle("selected")
+        })
         ul.appendChild(li);
     })
 }
