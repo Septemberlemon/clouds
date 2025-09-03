@@ -126,6 +126,7 @@
     border-radius: 4px;
 }
 
+#clear-receive-code-token-list,
 #upload-receive-code-token,
 #search-receive-code-token {
     height: 38px;
@@ -140,6 +141,7 @@
     transition: background 0.2s;
 }
 
+#clear-receive-code-token-list:hover,
 #upload-receive-code-token:hover,
 #search-receive-code-token:hover {
     background-color: #357abd;
