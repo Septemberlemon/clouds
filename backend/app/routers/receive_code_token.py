@@ -21,16 +21,17 @@ def upload_token(
         current_user: models.Creators = Depends(get_current_creator)):
     if username is None:
         user_id = current_user.id
-    if username != current_user.name:
-        if current_user.name != ADMINISTRATOR_NAME:
-            return {"message", "无法增加他人接码token!"}
-        else:
-            search_creator = db.query(models.Creators).filter(models.Creators.name == username).first()
-            if not search_creator:
-                return {"message": "用户不存在！"}
-            user_id = search_creator.id
     else:
-        user_id = current_user.id
+        if username != current_user.name:
+            if current_user.name != ADMINISTRATOR_NAME:
+                return {"message", "无法增加他人接码token!"}
+            else:
+                search_creator = db.query(models.Creators).filter(models.Creators.name == username).first()
+                if not search_creator:
+                    return {"message": "用户不存在！"}
+                user_id = search_creator.id
+        else:
+            user_id = current_user.id
 
     query = db.query(models.ReceiveCodeTokens).filter(models.ReceiveCodeTokens.owner_id == user_id,
                                                       models.ReceiveCodeTokens.token == token)
