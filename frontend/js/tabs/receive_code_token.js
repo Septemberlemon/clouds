@@ -61,3 +61,10 @@ async function addReceiveCodeToken() {
 }
 
 addReceiveCodeTokenBtn.addEventListener("click", addReceiveCodeToken);
+
+
+const clearBtn = document.getElementById("clear-receive-code-token-list");
+clearBtn.addEventListener("click", () => {
+    const ul = document.getElementById("receive-code-token-list");
+    ul.innerHTML = "";
+})
