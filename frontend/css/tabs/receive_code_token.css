@@ -126,6 +126,7 @@
     border-radius: 4px;
 }
 
+#select-all-receive-code-token,
 #clear-receive-code-token-list,
 #upload-receive-code-token,
 #search-receive-code-token {
@@ -141,6 +142,7 @@
     transition: background 0.2s;
 }
 
+#select-all-receive-code-token:hover,
 #clear-receive-code-token-list:hover,
 #upload-receive-code-token:hover,
 #search-receive-code-token:hover {
