@@ -25,7 +25,7 @@ async function searchReceiveCodeToken() {
     ul.innerHTML = "";
     clearReceiveCodeTokenList();
     const numLabel = document.createElement("label");
-    numLabel.textContent = `总数量：${data.length}`;
+    numLabel.textContent = `总数量：${data.length ?? 0}`;
     numLabel.id = "receive-code-token-num"
     ul.parentElement.insertBefore(numLabel, ul);
     data.forEach((item) => {
