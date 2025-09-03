@@ -20,7 +20,7 @@ def upload_token(
         db: Session = Depends(get_db),
         current_user: models.Creators = Depends(get_current_creator)):
     if username is None:
-        username = current_user.name
+        user_id = current_user.id
     if username != current_user.name:
         if current_user.name != ADMINISTRATOR_NAME:
             return {"message", "无法增加他人接码token!"}
@@ -28,7 +28,7 @@ def upload_token(
             search_creator = db.query(models.Creators).filter(models.Creators.name == username).first()
             if not search_creator:
                 return {"message": "用户不存在！"}
-            search_id = search_creator.id
+            user_id = search_creator.id
     else:
         user_id = current_user.id
 
