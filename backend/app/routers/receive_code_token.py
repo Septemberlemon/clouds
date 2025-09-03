@@ -9,7 +9,8 @@ from ..config.auth_config import *
 
 
 router = APIRouter(
-    prefix="/receive-code-token"
+    prefix="/receive-code-token",
+    tags=["receive code token"],
 )
 
 
@@ -82,3 +83,31 @@ def search_token(
         {"token": token, "owner_name": owner_name}
         for token, owner_name in results
     ]
+
+
+@router.delete("/delete")
+def delete_token(
+        token: Annotated[str, Body()],
+        owner_name: Annotated[str | None, Body()],
+        db: Session = Depends(get_db),
+        current_user: models.Creators = Depends(get_current_creator)):
+    if owner_name is None:
+        owner_id = current_user.id
+    else:
+        if owner_name != current_user.name:
+            if current_user.name != ADMINISTRATOR_NAME:
+                return {"message": "无权删除它人接码token！"}
+            else:
+                query = db.query(models.Creators).filter(models.Creators.name == owner_name).first()
+                if not query:
+                    return {"message": "用户不存在！"}
+                owner_id = query.id
+        else:
+            owner_id = current_user.id
+    query = db.query(models.ReceiveCodeTokens).filter(models.ReceiveCodeTokens.owner_id == owner_id,
+                                                      models.ReceiveCodeTokens.token == token)
+    if query.count() == 0:
+        return {"message": "该条token不存在！"}
+    query.delete(synchronize_session=False)
+    db.commit()
+    return {"message": "删除toke成功！"}
