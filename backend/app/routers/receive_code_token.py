@@ -66,10 +66,18 @@ def search_token(
                 search_id = search_creator.id
         else:
             search_id = current_user.id
-    query = db.query(models.ReceiveCodeTokens)
+    query = db.query(
+        models.ReceiveCodeTokens.token,
+        models.Creators.name.label("owner_name")
+    ).join(
+        models.Creators, models.ReceiveCodeTokens.owner_id == models.Creators.id
+    )
     if not search_all:
         query = query.filter(models.ReceiveCodeTokens.owner_id == search_id)
-    all_tokens = query.all()
-    if all_tokens.count == 0:
+    results = query.all()
+    if not results:
         return []
-    return all_tokens
+    return [
+        {"token": token, "owner_name": owner_name}
+        for token, owner_name in results
+    ]
