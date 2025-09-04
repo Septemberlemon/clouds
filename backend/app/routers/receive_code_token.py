@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy.orm import Session
 from typing import Annotated, List
+from sqlalchemy import or_, and_
 
 from ..database import get_db
 from ..utils.auth import get_current_creator, require_root
@@ -87,27 +88,43 @@ def search_token(
 
 @router.delete("/delete")
 def delete_token(
-        token: Annotated[str, Body()],
-        owner_name: Annotated[str | None, Body()],
+        tokens: list[schemas.DeleteReceiveCodeTokenRequest],
         db: Session = Depends(get_db),
         current_user: models.Creators = Depends(get_current_creator)):
-    if owner_name is None:
-        owner_id = current_user.id
-    else:
-        if owner_name != current_user.name:
-            if current_user.name != ADMINISTRATOR_NAME:
-                return {"message": "无权删除它人接码token！"}
-            else:
-                query = db.query(models.Creators).filter(models.Creators.name == owner_name).first()
-                if not query:
-                    return {"message": "用户不存在！"}
-                owner_id = query.id
-        else:
+    data_to_be_deleted = []
+    for data in tokens:
+        token = data.token
+        owner_name = data.owner_name
+        if owner_name is None:
             owner_id = current_user.id
-    query = db.query(models.ReceiveCodeTokens).filter(models.ReceiveCodeTokens.owner_id == owner_id,
-                                                      models.ReceiveCodeTokens.token == token)
-    if query.count() == 0:
-        return {"message": "该条token不存在！"}
-    query.delete(synchronize_session=False)
-    db.commit()
+        else:
+            if owner_name != current_user.name:
+                if current_user.name != ADMINISTRATOR_NAME:
+                    return {"message": "无权删除它人接码token！"}
+                else:
+                    query = db.query(models.Creators).filter(models.Creators.name == owner_name).first()
+                    if not query:
+                        return {"message": "用户不存在！"}
+                    owner_id = query.id
+            else:
+                owner_id = current_user.id
+        data_to_be_deleted.append({
+            "token": token,
+            "owner_id": owner_id,
+        })
+
+    conditions = [
+        and_(models.ReceiveCodeTokens.owner_id == item["owner_id"],
+             models.ReceiveCodeTokens.token == item["token"])
+        for item in data_to_be_deleted
+    ]
+    query = db.query(models.ReceiveCodeTokens).filter(and_(*conditions))
+    if query.count() != len(data_to_be_deleted):
+        return {"message": "数据异常！"}
+    try:
+        query.delete(synchronize_session=False)
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        return {"message": "删除失败！"}
     return {"message": "删除toke成功！"}

@@ -58,3 +58,8 @@ class DownloadAccountsRequest(BaseModel):
 class ChangeRawDataStatus(BaseModel):
     raw_data: str
     new_status: str = Field(..., pattern=r"^(未取走|已取走|注册成功|接码超时|二次号码|高额短信费)$")
+
+
+class DeleteReceiveCodeTokenRequest(BaseModel):
+    token: str
+    owner_name: str
