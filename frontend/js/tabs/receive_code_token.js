@@ -95,3 +95,29 @@ function selectAllReceiveCodeToken() {
 }
 
 selectAllReceiveCodeTokenBtn.addEventListener("click", selectAllReceiveCodeToken);
+
+const deleteReceiveCodeTokenBtn = document.getElementById("delete-receive-code-token");
+
+async function deleteReceiveCodeToken() {
+    const allSelectedReceiveCodeTokens = document.querySelectorAll("#receive-code-token-list li.selected");
+    const body = Array.from(allSelectedReceiveCodeTokens).map(li => {
+        return {
+            "token": li.textContent.split("          ")[0],
+            "owner_name": li.textContent.split("          ")[1],
+        }
+    });
+    const request = `${API_BASE_URL}/receive-code-token/delete`
+    const response = await fetch(request, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+            ...getAuthHeader(),
+        },
+        body: JSON.stringify(body),
+    });
+    const data = await response.json();
+    alert(data.message);
+    await searchReceiveCodeToken();
+}
+
+deleteReceiveCodeTokenBtn.addEventListener("click", deleteReceiveCodeToken);
