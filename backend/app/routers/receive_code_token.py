@@ -17,7 +17,7 @@ router = APIRouter(
 
 @router.post("/upload-token")
 def upload_token(
-        token: Annotated[str, Body()],
+        token: Annotated[str, Body(pattern=r"^.+---.+$")],
         username: Annotated[str | None, Body()] = None,
         db: Session = Depends(get_db),
         current_user: models.Creators = Depends(get_current_creator)):
