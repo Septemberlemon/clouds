@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy.orm import Session
 from typing import Annotated, List
 from sqlalchemy import or_, and_
+import re
 
 from ..database import get_db
 from ..utils.auth import get_current_creator, require_root
@@ -128,3 +129,50 @@ def delete_token(
         db.rollback()
         return {"message": "删除失败！"}
     return {"message": "删除toke成功！"}
+
+
+def extract(string, order):
+    match = re.match(r"^(.+)---(.+)$", string)
+    if match:
+        return match.group(order)
+    raise HTTPException(400, detail="数据错误！")
+
+
+@router.get("/get-token")
+def get_token(
+        platform: str | None = None,
+        username: str | None = None,
+        db: Session = Depends(get_db),
+        current_user: models.Creators = Depends(get_current_creator)):
+    search_all = False
+    if username is None:
+        if current_user.name == ADMINISTRATOR_NAME:
+            search_all = True
+        else:
+            search_id = current_user.id
+    else:
+        if username != current_user.name:
+            if current_user.name != ADMINISTRATOR_NAME:
+                raise HTTPException(400, detail="无法查看他人接码token")
+            else:
+                search_creator = db.query(models.Creators).filter(models.Creators.name == username).first()
+                if not search_creator:
+                    return {"message": "用户不存在！"}
+                search_id = search_creator.id
+        else:
+            search_id = current_user.id
+    query = db.query(
+        models.ReceiveCodeTokens.token,
+        models.Creators.name.label("owner_name")
+    ).join(
+        models.Creators, models.ReceiveCodeTokens.owner_id == models.Creators.id
+    )
+    if not search_all:
+        query = query.filter(models.ReceiveCodeTokens.owner_id == search_id)
+    results = query.all()
+    if not results:
+        return []
+    return [
+        {"token": extract(token, 2), "owner_name": owner_name}
+        for token, owner_name in results if extract(token, 1) == platform or platform is None
+    ]
