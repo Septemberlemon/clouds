@@ -53,8 +53,33 @@ def upload_ip_config(
 
 
 @router.get("/search-ip-config")
-def search_ip_config():
-    pass
+def search_ip_config(
+        user_name: str | None = None,
+        db: Session = Depends(get_db),
+        current_user: models.Creators = Depends(get_current_creator)):
+    search_all = False
+    user_id = current_user.id
+    if user_name is not None:
+        if user_name != current_user.name:
+            if current_user.name != ADMINISTRATOR_NAME:
+                return {"message": "无权搜索他人ip配置！"}
+            else:
+                query = db.query(models.Creators).filter(models.Creators.name == user_name)
+                if query.count() == 0:
+                    return {"message": "此用户不存在！"}
+                user_id = query.first().id
+    else:
+        if current_user.name == ADMINISTRATOR_NAME:
+            search_all = True
+    query = db.query(
+        models.IpConfig.ip_config,
+        models.Creators.name.label("owner_name")
+    ).join(
+        models.Creators, models.Creators.id == models.IpConfig.owner_id
+    )
+    if not search_all:
+        query = query.filter(models.IpConfig.owner_id == user_id)
+    return [r._asdict() for r in query.all()]
 
 
 @router.delete("/delete-ip-config")
