@@ -65,7 +65,7 @@ async function addReceiveCodeToken() {
         }
     );
     const data = await response.json();
-    alert(data.message);
+    alert(data.message || "请填入正确的接码token，格式：平台---接码token");
 }
 
 addReceiveCodeTokenBtn.addEventListener("click", addReceiveCodeToken);
