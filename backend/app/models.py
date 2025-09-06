@@ -47,3 +47,15 @@ class ReceiveCodeTokens(Base):
     id = Column(Integer, primary_key=True)
     token = Column(String(255), nullable=False)
     owner_id = Column(Integer, nullable=False)
+
+
+class CountryCode(Base):
+    __tablename__ = "country_code"
+    id = Column(Integer, primary_key=True)
+    country_code = Column(String(10), nullable=False, unique=True)
+
+
+class IpConfig(Base):
+    __tablename__ = "ip_config"
+    id = Column(Integer, primary_key=True)
+    ip_config = Column(String(255), nullable=False)
