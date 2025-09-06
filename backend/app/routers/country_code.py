@@ -53,8 +53,36 @@ def upload_country_code(
 
 
 @router.get("/search-country-code")
-def search_country_code():
-    pass
+def search_country_code(
+        user_name: Annotated[str | None, Body()] = None,
+        db: Session = Depends(get_db),
+        current_user: models.Creators = Depends(get_current_creator)):
+    search_all = False
+    user_id = current_user.id
+    if user_name is None:
+        if current_user.name == ADMINISTRATOR_NAME:
+            search_all = True
+    else:
+        if user_name != current_user.name:
+            if current_user.name != ADMINISTRATOR_NAME:
+                return {"message": "无权查询他人国家代码！"}
+            else:
+                query = db.query(models.Creators).filter(models.Creators.name == user_name)
+                if query.count() == 0:
+                    return {"message": "找不到此用户！"}
+                user_id = query.first().id
+    # query = db.query(models.CountryCode)
+    query = db.query(
+        models.CountryCode.country_code,
+        models.Creators.name.label("owner_name")
+    ).join(
+        models.Creators, models.Creators.id == models.CountryCode.owner_id
+    )
+    if not search_all:
+        query = query.filter(models.CountryCode.owner_id == user_id)
+    if query.count() == 0:
+        return []
+    return [r._asdict() for r in query.all()]
 
 
 @router.delete("/delete-country-code")
