@@ -91,8 +91,8 @@ def search_country_code(
 
 @router.delete("/delete-country-code")
 def delete_country_code(
-        country_code: Annotated[str, Body()],
-        user_name: Annotated[str | None, Body()] = None,
+        country_code: str,
+        user_name: str | None = None,
         db: Session = Depends(get_db),
         current_user: models.Creators = Depends(get_current_creator)):
     user_id = current_user.id
