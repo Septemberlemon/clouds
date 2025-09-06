@@ -58,5 +58,25 @@ def search_ip_config():
 
 
 @router.delete("/delete-ip-config")
-def delete_ip_config():
-    pass
+def delete_ip_config(
+        ip_config: str,
+        user_name: str | None = None,
+        db: Session = Depends(get_db),
+        current_user: models.Creators = Depends(get_current_creator)):
+    user_id = current_user.id
+    if user_name is not None:
+        if user_name != current_user.name:
+            if current_user.name != ADMINISTRATOR_NAME:
+                return {"message": "无权删除他人ip配置！"}
+            else:
+                query = db.query(models.Creators).filter(models.Creators.name == user_name)
+                if query.count() == 0:
+                    return {"message": "找不到此用户！"}
+                user_id = query.first().id
+    query = db.query(models.IpConfig).filter(models.IpConfig.owner_id == user_id,
+                                             models.IpConfig.ip_config == ip_config)
+    if query.count() == 0:
+        return {"message": "此ip配置不存在！"}
+    query.delete(synchronize_session=False)
+    db.commit()
+    return {"message": "ip配置删除成功！"}
