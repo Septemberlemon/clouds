@@ -15,13 +15,35 @@ router = APIRouter(
 )
 
 
-# @router.get("/get-country-code")
-# def get_country_code(
-#         user_name: Annotated[str | None] = None,
-#         db: Session = Depends(get_db),
-#         current_user: models.User = Depends(get_current_creator),
-# ):
-#     pass
+# 此接口供脚本端调用
+@router.get("/get-country-code")
+def get_country_code(
+        user_name: str | None = None,
+        db: Session = Depends(get_db),
+        current_user: models.Creators = Depends(get_current_creator)):
+    search_all = False
+    user_id = current_user.id
+    if user_name is not None:
+        if user_name != current_user.name:
+            if current_user.name != ADMINISTRATOR_NAME:
+                return {"message": "无权搜索他人国家代码！"}
+            else:
+                query = db.query(models.Creators).filter(models.Creators.name == user_name)
+                if query.count() == 0:
+                    return {"message": "找不到此用户！"}
+                user_id = query.first().id
+    else:
+        if current_user.name == ADMINISTRATOR_NAME:
+            search_all = True
+    query = db.query(
+        models.CountryCode.country_code,
+        models.Creators.name.label("owner_name")
+    ).join(
+        models.Creators, models.CountryCode.owner_id == models.Creators.id
+    )
+    if not search_all:
+        query = query.filter(models.CountryCode.owner_id == user_id)
+    return [r._asdict() for r in query.all()]
 
 
 @router.post("/upload-country-code")
@@ -75,7 +97,6 @@ def search_country_code(
                 if query.count() == 0:
                     return {"message": "找不到此用户！"}
                 user_id = query.first().id
-    # query = db.query(models.CountryCode)
     query = db.query(
         models.CountryCode.country_code,
         models.Creators.name.label("owner_name")
