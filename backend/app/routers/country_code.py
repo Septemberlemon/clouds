@@ -15,9 +15,13 @@ router = APIRouter(
 )
 
 
-@router.get("/get-country-code")
-def get_country_code():
-    pass
+# @router.get("/get-country-code")
+# def get_country_code(
+#         user_name: Annotated[str | None] = None,
+#         db: Session = Depends(get_db),
+#         current_user: models.User = Depends(get_current_creator),
+# ):
+#     pass
 
 
 @router.post("/upload-country-code")
@@ -54,7 +58,7 @@ def upload_country_code(
 
 @router.get("/search-country-code")
 def search_country_code(
-        user_name: Annotated[str | None, Body()] = None,
+        user_name: str | None = None,
         db: Session = Depends(get_db),
         current_user: models.Creators = Depends(get_current_creator)):
     search_all = False
