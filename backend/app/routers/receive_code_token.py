@@ -131,16 +131,8 @@ def delete_token(
     return {"message": "删除toke成功！"}
 
 
-def extract(string, order):
-    match = re.match(r"^(.+)---(.+)$", string)
-    if match:
-        return match.group(order)
-    raise HTTPException(400, detail="数据错误！")
-
-
 @router.get("/get-token")
 def get_token(
-        platform: str | None = None,
         username: str | None = None,
         db: Session = Depends(get_db),
         current_user: models.Creators = Depends(get_current_creator)):
@@ -173,6 +165,6 @@ def get_token(
     if not results:
         return []
     return [
-        {"token": extract(token, 2), "owner_name": owner_name}
-        for token, owner_name in results if extract(token, 1) == platform or platform is None
+        {"token": token, "owner_name": owner_name}
+        for token, owner_name in results
     ]
