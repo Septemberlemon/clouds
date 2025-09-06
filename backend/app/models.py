@@ -52,10 +52,12 @@ class ReceiveCodeTokens(Base):
 class CountryCode(Base):
     __tablename__ = "country_code"
     id = Column(Integer, primary_key=True)
+    owner_id = Column(Integer, nullable=False)
     country_code = Column(String(10), nullable=False, unique=True)
 
 
 class IpConfig(Base):
     __tablename__ = "ip_config"
     id = Column(Integer, primary_key=True)
+    owner_id = Column(Integer, nullable=False)
     ip_config = Column(String(255), nullable=False)
