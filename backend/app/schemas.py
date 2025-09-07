@@ -63,3 +63,8 @@ class ChangeRawDataStatus(BaseModel):
 class DeleteReceiveCodeTokenRequest(BaseModel):
     token: str
     owner_name: str
+
+
+class DeleteCountryCode(BaseModel):
+    country_code: str
+    user_name: str
