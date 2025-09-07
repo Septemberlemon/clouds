@@ -60,3 +60,18 @@ async function searchCountryCode() {
 }
 
 searchBtn.addEventListener("click", searchCountryCode);
+
+
+// 全选按钮
+const selectAllBtn = document.getElementById("select-all-country-code");
+
+async function selectAll() {
+    const selectAll = selectAllBtn.textContent === "全选";
+    const allCountryCode = document.querySelectorAll("#user-country-code-list li");
+    allCountryCode.forEach(el => {
+        selectAll ? el.classList.add("selected") : el.classList.remove("selected");
+    })
+    selectAllBtn.textContent = selectAll ? "全不选" : "全选";
+}
+
+selectAllBtn.addEventListener("click", selectAll);
