@@ -10,7 +10,7 @@ from ..database import get_db
 
 
 router = APIRouter(
-    prefix="/ip_config",
+    prefix="/ip-config",
     tags=["ip_config"],
 )
 

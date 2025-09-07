@@ -10,7 +10,7 @@ from ..config.auth_config import *
 
 
 router = APIRouter(
-    prefix="/country_code",
+    prefix="/country-code",
     tags=["country_code"],
 )
 
