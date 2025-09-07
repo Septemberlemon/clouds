@@ -33,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
 const searchBtn = document.getElementById("search-country-code-btn");
 
 async function searchCountryCode() {
+    if (!checkLoginStatus()) return;
     const username = document.getElementById("country-code-user-name").value;
     let request = `${API_BASE_URL}/country-code/search-country-code`;
     if (username)
@@ -67,6 +68,7 @@ searchBtn.addEventListener("click", searchCountryCode);
 const selectAllBtn = document.getElementById("select-all-country-code");
 
 async function selectAll() {
+    if (!checkLoginStatus()) return;
     const selectAll = selectAllBtn.textContent === "全选";
     const allCountryCode = document.querySelectorAll("#user-country-code-list li");
     allCountryCode.forEach(el => {
@@ -81,6 +83,7 @@ selectAllBtn.addEventListener("click", selectAll);
 const deleteCountryCodeBtn = document.getElementById("delete-country-code-btn");
 
 async function deleteCountryCode() {
+    if (!checkLoginStatus()) return;
     const allSelectedCountryCode = document.querySelectorAll("#user-country-code-list li.selected");
     const body = Array.from(allSelectedCountryCode).map(li => {
         return {
@@ -112,6 +115,7 @@ deleteCountryCodeBtn.addEventListener("click", deleteCountryCode);
 const uploadCountryCodeBtn = document.getElementById("add-country-code-btn");
 
 async function uploadCountryCode() {
+    if (!checkLoginStatus()) return;
     const countryCode = document.getElementById("new-country-code").value;
     const userName = document.getElementById("new-country-code-user-name").value;
     let body = {"country_code": countryCode};
