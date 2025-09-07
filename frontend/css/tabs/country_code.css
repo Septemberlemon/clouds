@@ -148,3 +148,7 @@
 /*    background-color: #e0edff; !* 淡蓝背景 *!*/
 /*    border-color: #2563eb; !* 蓝边框 *!*/
 /*}*/
+
+#country-code-table th {
+    text-align: left;
+}
