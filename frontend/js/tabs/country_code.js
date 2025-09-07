@@ -106,3 +106,33 @@ async function deleteCountryCode() {
 }
 
 deleteCountryCodeBtn.addEventListener("click", deleteCountryCode);
+
+
+// 上传国家代码
+const uploadCountryCodeBtn = document.getElementById("add-country-code-btn");
+
+async function uploadCountryCode() {
+    const countryCode = document.getElementById("new-country-code").value;
+    const userName = document.getElementById("new-country-code-user-name").value;
+    let body = {"country_code": countryCode};
+    if (userName) body.user_name = userName;
+    if (country_code_list.some(item => item.code === countryCode)) {
+        const request = `${API_BASE_URL}/country-code/upload-country-code`;
+        const response = await fetch(
+            request,
+            {
+                method: "POST",
+                headers: {
+                    ...getAuthHeader(),
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(body)
+            }
+        );
+        const data = await response.json();
+        alert(data.message);
+    } else
+        alert("非法国家代码！")
+}
+
+uploadCountryCodeBtn.addEventListener("click", uploadCountryCode);
