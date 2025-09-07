@@ -48,6 +48,7 @@ async function searchCountryCode() {
     );
     const data = await response.json();
     const ul = document.getElementById("user-country-code-list");
+    ul.innerHTML = "";
     data.forEach(data => {
         const li = document.createElement("li");
         li.textContent = data["country_code"] + "      " + data["owner_name"];
