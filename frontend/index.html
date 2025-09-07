@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="./css/tabs/raw_data.css">
     <link rel="stylesheet" href="./css/tabs/stats.css">
     <link rel="stylesheet" href="./css/tabs/receive_code_token.css">
+    <link rel="stylesheet" href="./css/tabs/country_code.css">
+    <link rel="stylesheet" href="./css/tabs/ip_config.css">
 </head>
 <body>
 <nav>
@@ -171,10 +173,28 @@
 
     <section id="tab-country-code" class="tab" style="display:none">
         <h2>国家代码</h2>
+        <div id="country-code-div">
+            <div id="search-country-code-div">
+                <button id="search-country-code-btn" class="tab-btn">搜索国家代码</button>
+                <button id="delete-country-code-btn" class="tab-btn">删除国家代码</button>
+            </div>
+            <div id="add-country-code-div">
+                <button id="add-country-code-btn" class="tab-btn">上传国家代码</button>
+            </div>
+        </div>
     </section>
 
     <section id="tab-ip-config" class="tab" style="display:none">
         <h2>ip配置</h2>
+        <div id="ip-config-div">
+            <div id="search-ip-config-div">
+                <button id="search-ip-config-btn" class="tab-btn">搜索ip配置</button>
+                <button id="delete-ip-config-btn" class="tab-btn">删除ip配置</button>
+            </div>
+            <div id="add-ip-config-div">
+                <button id="add-ip-config-btn" class="tab-btn">增加ip配置</button>
+            </div>
+        </div>
     </section>
 
 </main>
@@ -184,5 +204,7 @@
 <script src="./js/tabs/raw_data.js" type="module"></script>
 <script src="./js/tabs/stats.js" type="module"></script>
 <script src="./js/tabs/receive_code_token.js" type="module"></script>
+<script src="./js/tabs/country_code.js" type="module"></script>
+<script src="./js/tabs/ip_config.js" type="module"></script>
 </body>
 </html>
