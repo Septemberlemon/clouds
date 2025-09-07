@@ -2,6 +2,7 @@ import {API_BASE_URL, country_code_list} from "../config.js";
 import {getAuthHeader, checkLoginStatus} from "../main.js";
 
 
+// 加载国家代码列表
 document.addEventListener("DOMContentLoaded", () => {
     const tableBody = document.getElementById("country-code-table-body");
     for (let i = 0; i < country_code_list.length; i += 5) {
@@ -26,3 +27,32 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 })
+
+
+// 搜索国家代码
+const searchBtn = document.getElementById("search-country-code-btn");
+
+async function searchCountryCode() {
+    const username = document.getElementById("country-code-user-name").value;
+    let request = `${API_BASE_URL}/country-code/search-country-code`;
+    if (username)
+        request += `?user_name=${username}`;
+    const response = await fetch(
+        request,
+        {
+            method: "GET",
+            headers: {
+                ...getAuthHeader(),
+            }
+        }
+    );
+    const data = await response.json();
+    const ul = document.getElementById("user-country-code-list");
+    data.forEach(data => {
+        const li = document.createElement("li");
+        li.textContent = data["country_code"] + " " + data["owner_name"];
+        ul.appendChild(li);
+    })
+}
+
+searchBtn.addEventListener("click", searchCountryCode);
