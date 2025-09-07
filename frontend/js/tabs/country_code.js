@@ -76,3 +76,33 @@ async function selectAll() {
 }
 
 selectAllBtn.addEventListener("click", selectAll);
+
+// 删除国家代码
+const deleteCountryCodeBtn = document.getElementById("delete-country-code-btn");
+
+async function deleteCountryCode() {
+    const allSelectedCountryCode = document.querySelectorAll("#user-country-code-list li.selected");
+    const body = Array.from(allSelectedCountryCode).map(li => {
+        return {
+            country_code: li.textContent.split("      ")[0],
+            user_name: li.textContent.split("      ")[1],
+        }
+    });
+    const request = `${API_BASE_URL}/country-code/delete-country-code-batch`
+    const response = await fetch(
+        request,
+        {
+            method: "DELETE",
+            headers: {
+                ...getAuthHeader(),
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body),
+        }
+    );
+    const data = await response.json();
+    alert(data.message);
+    await searchCountryCode();
+}
+
+deleteCountryCodeBtn.addEventListener("click", deleteCountryCode);
