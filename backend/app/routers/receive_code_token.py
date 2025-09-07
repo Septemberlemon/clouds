@@ -119,7 +119,7 @@ def delete_token(
              models.ReceiveCodeTokens.token == item["token"])
         for item in data_to_be_deleted
     ]
-    query = db.query(models.ReceiveCodeTokens).filter(and_(*conditions))
+    query = db.query(models.ReceiveCodeTokens).filter(or_(*conditions))
     if query.count() != len(data_to_be_deleted):
         return {"message": "数据异常！"}
     try:
