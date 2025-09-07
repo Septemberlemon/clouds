@@ -50,7 +50,11 @@ async function searchCountryCode() {
     const ul = document.getElementById("user-country-code-list");
     data.forEach(data => {
         const li = document.createElement("li");
-        li.textContent = data["country_code"] + " " + data["owner_name"];
+        li.textContent = data["country_code"] + "      " + data["owner_name"];
+        li.style.whiteSpace = "pre";
+        li.addEventListener("click", () => {
+            li.classList.toggle("selected");
+        })
         ul.appendChild(li);
     })
 }
