@@ -51,12 +51,41 @@ async function selectAll() {
 selectAllBtn.addEventListener("click", selectAll);
 
 // 删除ip配置
+const deleteIpConfigBtn = document.getElementById("delete-ip-config-btn");
 
+async function deleteIpConfig() {
+    if (!checkLoginStatus()) return;
+    const allSelectedIpConfigs = document.querySelectorAll("#ip-config-search-list li.selected");
+    const body = Array.from(allSelectedIpConfigs).map(li => {
+        return {
+            "ip_config": li.textContent.split("      ")[0],
+            "owner_name": li.textContent.split("      ")[1],
+        }
+    });
+    const request = `${API_BASE_URL}/ip-config/delete-ip-config-batch`;
+    const response = await fetch(
+        request,
+        {
+            method: "DELETE",
+            headers: {
+                ...getAuthHeader(),
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body),
+        }
+    );
+    const data = await response.json();
+    alert(data.message);
+    await searchIpConfig();
+}
+
+deleteIpConfigBtn.addEventListener("click", deleteIpConfig);
 
 // 上传ip配置
 const uploadIpConfigBtn = document.getElementById("add-ip-config-btn");
 
 async function uploadIpConfig() {
+    if (!checkLoginStatus()) return;
     const newIpConfig = document.getElementById("new-ip-config").value;
     const username = document.getElementById("new-ip-config-user-name").value;
     let body = {"ip_config": newIpConfig};
