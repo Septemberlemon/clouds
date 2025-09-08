@@ -37,7 +37,18 @@ async function searchIpConfig() {
 searchIpConfigBtn.addEventListener("click", searchIpConfig);
 
 // 全选
+const selectAllBtn = document.getElementById("ip-config-select-all");
 
+async function selectAll() {
+    const selectAll = selectAllBtn.textContent === "全选";
+    const allIpConfig = document.querySelectorAll("#ip-config-search-list li");
+    allIpConfig.forEach(item => {
+        selectAll ? item.classList.add("selected") : item.classList.remove("selected");
+    });
+    selectAllBtn.textContent = selectAll ? "全不选" : "全选";
+}
+
+selectAllBtn.addEventListener("click", selectAll);
 
 // 删除ip配置
 
