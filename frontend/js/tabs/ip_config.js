@@ -1,0 +1,45 @@
+import {API_BASE_URL} from "../config.js";
+import {getAuthHeader, checkLoginStatus} from "../main.js";
+
+
+// 搜索ip配置
+const searchIpConfigBtn = document.getElementById("search-ip-config-btn");
+
+async function searchIpConfig() {
+    if (!checkLoginStatus()) return;
+    let request = `${API_BASE_URL}/ip-config/search-ip-config`;
+    const username = document.getElementById("ip-config-user-name").value;
+    if (username)
+        request += `?username=${username}`;
+    const response = await fetch(
+        request,
+        {
+            method: "GET",
+            headers: {
+                ...getAuthHeader(),
+            },
+        }
+    );
+    const data = await response.json();
+    const ul = document.getElementById("ip-config-search-list");
+    ul.innerHTML = "";
+    data.forEach(item => {
+        const li = document.createElement("li");
+        li.style.whiteSpace = "pre";
+        li.addEventListener("click", () => {
+            li.classList.toggle("selected");
+        })
+        li.textContent = item["ip_config"] + "      " + item["owner_name"];
+        ul.appendChild(li);
+    })
+}
+
+searchIpConfigBtn.addEventListener("click", searchIpConfig);
+
+// 全选
+
+
+// 删除ip配置
+
+
+// 上传ip配置
