@@ -58,7 +58,7 @@ const uploadIpConfigBtn = document.getElementById("add-ip-config-btn");
 
 async function uploadIpConfig() {
     const newIpConfig = document.getElementById("new-ip-config").value;
-    const username = document.getElementById("ip-config-user-name").value;
+    const username = document.getElementById("new-ip-config-user-name").value;
     let body = {"ip_config": newIpConfig};
     if (username) body["user_name"] = username;
     const request = `${API_BASE_URL}/ip-config/upload-ip-config`;
