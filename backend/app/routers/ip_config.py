@@ -1,3 +1,4 @@
+from sqlalchemy import and_, or_
 from fastapi import APIRouter, Depends, Body
 from sqlalchemy.orm import Session
 from typing import Annotated
@@ -20,7 +21,7 @@ router = APIRouter(
 def get_ip_config(
         user_name: str | None = None,
         db: Session = Depends(get_db),
-        current_user: models.Creators = Depends(get_current_creator),):
+        current_user: models.Creators = Depends(get_current_creator), ):
     search_all = False
     user_id = current_user.id
     if user_name is not None:
@@ -131,3 +132,38 @@ def delete_ip_config(
     query.delete(synchronize_session=False)
     db.commit()
     return {"message": "ip配置删除成功！"}
+
+
+@router.delete("/delete-ip-config-batch")
+def delete_ip_config_batch(
+        datas: list[schemas.DeleteIpConfig],
+        db: Session = Depends(get_db),
+        current_user: models.Creators = Depends(get_current_creator)):
+    datas_to_be_deleted = []
+    for data in datas:
+        ip_config, user_name = data.ip_config, data.owner_name
+        if user_name != current_user.name:
+            if current_user.name != ADMINISTRATOR_NAME:
+                return {"message": "无权删除他人ip配置！"}
+            else:
+                query = db.query(models.Creators).filter(models.Creators.name == user_name)
+                if query.count() == 0:
+                    return {"message": "找不到此用户！"}
+                user_id = query.first().id
+        else:
+            user_id = current_user.id
+        datas_to_be_deleted.append({"ip_config": ip_config, "user_id": user_id})
+    conditions = [
+        and_(models.IpConfig.ip_config == data["ip_config"], models.IpConfig.owner_id == data["user_id"])
+        for data in datas_to_be_deleted
+    ]
+    query = db.query(models.IpConfig).filter(or_(*conditions))
+    if query.count() != len(datas_to_be_deleted):
+        return {"message": "数据异常！"}
+    try:
+        query.delete(synchronize_session=False)
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        return {"message": str(e)}
+    return {"message": "删除ip配置成功！"}

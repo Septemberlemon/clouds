@@ -68,3 +68,8 @@ class DeleteReceiveCodeTokenRequest(BaseModel):
 class DeleteCountryCode(BaseModel):
     country_code: str
     user_name: str
+
+
+class DeleteIpConfig(BaseModel):
+    ip_config: str
+    owner_name: str
