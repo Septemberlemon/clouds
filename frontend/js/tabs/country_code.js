@@ -140,3 +140,9 @@ async function uploadCountryCode() {
 }
 
 uploadCountryCodeBtn.addEventListener("click", uploadCountryCode);
+
+
+// 清空列表
+document.getElementById("clear-all-country-code").addEventListener("click", () => {
+    document.getElementById("user-country-code-list").innerHTML = "";
+})

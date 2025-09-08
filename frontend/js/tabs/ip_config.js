@@ -107,3 +107,9 @@ async function uploadIpConfig() {
 }
 
 uploadIpConfigBtn.addEventListener("click", uploadIpConfig);
+
+
+// 清空列表
+document.getElementById("clear-all-ip-config").addEventListener("click", () => {
+    document.getElementById("ip-config-search-list").innerHTML = "";
+})
