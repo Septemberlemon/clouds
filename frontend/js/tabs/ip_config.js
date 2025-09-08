@@ -54,3 +54,27 @@ selectAllBtn.addEventListener("click", selectAll);
 
 
 // 上传ip配置
+const uploadIpConfigBtn = document.getElementById("add-ip-config-btn");
+
+async function uploadIpConfig() {
+    const newIpConfig = document.getElementById("new-ip-config").value;
+    const username = document.getElementById("ip-config-user-name").value;
+    let body = {"ip_config": newIpConfig};
+    if (username) body["user_name"] = username;
+    const request = `${API_BASE_URL}/ip-config/upload-ip-config`;
+    const response = await fetch(
+        request,
+        {
+            method: "POST",
+            headers: {
+                ...getAuthHeader(),
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body)
+        }
+    );
+    const data = await response.json();
+    alert(data.message);
+}
+
+uploadIpConfigBtn.addEventListener("click", uploadIpConfig);
