@@ -187,3 +187,35 @@ async function resetRawDataStatus() {
 }
 
 resetRawDataStatusBtn.addEventListener("click", resetRawDataStatus);
+
+// 删除接口
+const deleteRawDataBtn = document.getElementById("delete-raw-date");
+
+async function deleteRawData() {
+    if (!checkLoginStatus()) return;
+    if (!confirm("确认删除当前界面所有余料？删除后无法恢复")) return;
+    const allRawData = document.querySelectorAll("#raw-data-list li");
+    const body = Array.from(allRawData).map(li => {
+        return {
+            raw_data: li.textContent.split(' ')[0],
+            status: li.textContent.split(' ')[1],
+            owner_id: li.textContent.split(" ")[2],
+        }
+    })
+    const request = `${API_BASE_URL}/raw-data/delete-raw-data`;
+    const response = await fetch(
+        request,
+        {
+            method: "DELETE",
+            headers: {
+                ...getAuthHeader(),
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body),
+        }
+    );
+    const data = await response.json();
+    alert(data.message);
+}
+
+deleteRawDataBtn.addEventListener("click", deleteRawData);
