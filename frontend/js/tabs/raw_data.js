@@ -197,9 +197,9 @@ async function deleteRawData() {
     const allRawData = document.querySelectorAll("#raw-data-list li");
     const body = Array.from(allRawData).map(li => {
         return {
-            raw_data: li.textContent.split(' ')[0],
-            status: li.textContent.split(' ')[1],
-            owner_id: li.textContent.split(" ")[2],
+            raw_data: li.textContent.split(' ').slice(0, -2).join(" "),
+            status: li.textContent.split(' ').slice(-2, -1)[0],
+            owner_id: li.textContent.split(" ").slice(-1)[0],
         }
     })
     const request = `${API_BASE_URL}/raw-data/delete-raw-data`;
