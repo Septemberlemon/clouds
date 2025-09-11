@@ -140,6 +140,7 @@
     border-radius: 4px;
 }
 
+#delete-raw-date,
 #download-raw-data,
 #reset-raw-data-status,
 #filter-raw-data {
@@ -155,6 +156,7 @@
     transition: background 0.2s;
 }
 
+#delete-raw-date:hover,
 #download-raw-data:hover,
 #reset-raw-data-status:hover,
 #filter-raw-data:hover {
