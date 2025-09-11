@@ -101,7 +101,7 @@ def delete_token(
         else:
             if owner_name != current_user.name:
                 if current_user.name != ADMINISTRATOR_NAME:
-                    return {"message": "无权删除它人接码token！"}
+                    return {"message": "无权删除他人接码token！"}
                 else:
                     query = db.query(models.Creators).filter(models.Creators.name == owner_name).first()
                     if not query:
