@@ -73,3 +73,9 @@ class DeleteCountryCode(BaseModel):
 class DeleteIpConfig(BaseModel):
     ip_config: str
     owner_name: str
+
+
+class DeleteRawData(BaseModel):
+    raw_data: str
+    status: str
+    owner_id: int

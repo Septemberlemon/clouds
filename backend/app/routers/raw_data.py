@@ -3,6 +3,7 @@ from typing import Annotated
 from sqlalchemy.orm import Session
 from sqlalchemy.dialects.mysql import insert as mysql_insert
 from typing import List
+from sqlalchemy import and_, or_
 
 from ..database import get_db
 from .. import models, schemas
@@ -139,3 +140,31 @@ def reset_raw_data_status_batch(
         raw_data_to_be_refresh.status = data.new_status
     db.commit()
     return {"message": "余料备注刷新成功"}
+
+
+@router.delete("/delete-raw-data")
+def delete_raw_data(
+        datas: list[schemas.DeleteRawData],
+        db: Session = Depends(get_db),
+        current_creator: models.Creators = Depends(get_current_creator)):
+    raw_data_to_be_deleted = []
+    for data in datas:
+        raw_data = data.raw_data
+        status = data.status
+        owner_id = data.owner_id
+        if owner_id != current_creator.id:
+            if current_creator.name != ADMINISTRATOR_NAME:
+                return {"message": "无权删除他人余料！"}
+        raw_data_to_be_deleted.append({"raw_data": raw_data, "status": status, "owner_id": owner_id})
+    conditions = [
+        and_(models.RawData.data == item["raw_data"],
+             models.RawData.status == item["status"],
+             models.RawData.owner_id == item["owner_id"])
+        for item in raw_data_to_be_deleted
+    ]
+    query = db.query(models.RawData).filter(or_(*conditions))
+    if query.count() != len(raw_data_to_be_deleted):
+        return {"message": "数据异常！"}
+    query.delete(synchronize_session=False)
+    db.commit()
+    return {"message": "数据删除成功！"}
