@@ -15,7 +15,7 @@ from app.routers import (
 
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI()
+app = FastAPI(root_path="/api")
 
 app.include_router(account.router)
 app.include_router(token.router)

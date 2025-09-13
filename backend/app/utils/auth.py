@@ -6,7 +6,6 @@ from jose import jwt, JWTError
 from ..database import get_db
 from .. import models, schemas
 from ..config.auth_config import *
-from ..config.auth_config import *
 
 
 # 这个工具会自动帮你解析 HTTP 请求头里的 Authorization: Bearer xxx
