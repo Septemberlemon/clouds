@@ -1,6 +1,7 @@
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from app.database import Base, engine
 from app.routers import (
     account,
@@ -15,6 +16,8 @@ from app.routers import (
 
 Base.metadata.create_all(bind=engine)
 
+# 若不带root_path，且在nginx中去除前缀，会导致docs不可用，并且端点路径不严格，静态文件路径又要求严格
+# 建议带上root_path，并不在nginx中去除前缀，这样普通端点，静态文件，docs都能正常工作
 app = FastAPI(root_path="/api")
 
 app.include_router(account.router)
